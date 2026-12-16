@@ -2,6 +2,10 @@
 
 [中文首页](../README.md) · [English](../README.en.md)
 
+**网页发布**　先更新 VERSION 和版本说明，合并到 main。打开 [Publish release](https://github.com/IT-NuanxinPro/codex-skills/actions/workflows/release.yml)，选择 Run workflow，分支选 main，填入含 v 前缀的新版本号。工作流会检查版本、测试并创建标签和发行包。网页和命令行方式二选一，已有标签请勿重复创建。
+
+**Web release**　After merging the version and notes into main, choose Run workflow in Publish release, select main and enter a fresh tag such as v5.0.0. Use this path or push a tag below, never both.
+
 在受信任的维护环境操作。首次公开版本沿用原 Skill 的版本号。发布前确认 GitHub 账号和目标仓库，确认没有真实日志、个人信息或密钥进入提交。
 
 1. 更新 VERSION、首页和安装指令中固定的版本、技能元数据、CHANGELOG.md 和 release/vX.Y.Z.md。更新安装包文件列表时同步修改 tools/package.py。核对根目录和 Skill 中的 MIT 声明。
