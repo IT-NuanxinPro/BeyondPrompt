@@ -2,48 +2,68 @@
 
 [首页](README.md) · [English](#install-spec-helper) · [其他客户端](docs/clients.md)
 
-## 个人使用
+## 首次安装
 
-将[首页的安装指令](README.md#安装到-codex)发给 Codex 即可。已下载[源码](https://github.com/IT-NuanxinPro/BeyondPrompt/archive/refs/tags/v6.0.0.zip)的用户也可在解压后的仓库根目录运行下面的命令。**两种方式选一种。**
+把[两行安装指令](README.md#安装到-codex)发给 Codex，或下载 [v6.1.0 源码](https://github.com/IT-NuanxinPro/BeyondPrompt/archive/refs/tags/v6.1.0.zip)，在解压后的仓库根目录使用 Python 3.9+。两种方式选一种。Windows 可用 `py -3` 代替 `python3`。
 
 ```bash
 python3 tools/install.py --user
 ```
 
-脚本需要 Python 3.9+，使用标准库，安装到 `~/.agents/skills/spec-helper/`。Windows 可用 `py -3` 代替 `python3`。
+默认只装 `spec-helper`。打开目标项目，在 Codex 输入 `$`，选择 `spec-helper`，试试[只读验收](README.md#试一次只读验收)。找不到时重启客户端并检查安装目录下是否直接包含 `SKILL.md`。
 
-## 只给一个项目用
+## 升级与回滚
 
-把路径换成已有项目的根目录。第一行只预览，第二行安装到项目的 `.agents/skills/spec-helper/`。
+**先找到原来装在哪里。** 下列命令只检查选中的目录，不会自动跨目录搬移。请先下载上面的源码，安装 ZIP 里不含管理脚本。
+
+| 安装位置 | 在源码根目录运行 |
+| --- | --- |
+| 个人目录 `~/.agents/skills/` | `python3 tools/install.py --user --doctor` |
+| Codex 专用目录 `~/.codex/skills/` | `python3 tools/install.py --codex-home ~/.codex --doctor` |
+| 项目内 `.agents/skills/` | `python3 tools/install.py --project "/path/to/project" --doctor` |
+
+自定义了 CODEX_HOME 时把 `~/.codex` 换成实际目录。路径须存在。以下示例使用个人目录，其他位置替换整段 `--user`。同名副本请逐一核对。
 
 ```bash
-python3 tools/install.py --project "/path/to/project" --dry-run
-python3 tools/install.py --project "/path/to/project"
+python3 tools/install.py --user --upgrade --dry-run
+python3 tools/install.py --user --upgrade
 ```
 
-## 验证与升级
+- `current` 表示已经是当前内容。`missing` 表示该目录未安装。不要仅凭一个目录的结果重复安装。
+- 支持原版 v5.0、v5.1 和 v6.0 的需求助手。备份保存在与 `skills/` 同级的 `beyondprompt-backups/spec-helper-before-6.1.0/`。一次升级一个 Skill，保留项目 `.spec-helper/`。避免同时修改安装文件。
+- 如需撤销本次升级，使用同一份源码运行 `python3 tools/install.py --user --rollback --dry-run`，核对路径后去掉 `--dry-run`。回滚把备份移回原位置。
+- `custom or unknown` 表示有本地改动、额外文件或未识别版本。先在扫描目录外备份并核对差异。工具拒绝替换未知内容。v5 的 `deep-interview`、`prompt-enhancer`、`proof-check` 仅提示，确认来源再手动移出。继续用 `$spec-helper` 说“只访谈”“只改写”“只验收”。
 
-- **验证**　在目标项目打开 Codex，输入 `$`，选择 `spec-helper`，试试[只读验收](README.md#试一次只读验收)。找不到时重启客户端，检查技能目录下是否直接包含 `SKILL.md`。
-- **升级**　安装器不会覆盖已有目录。检查项目目录、`~/.agents/skills/` 和 `~/.codex/skills/`。将确认属于本项目的旧技能移出扫描目录，再安装新版。保留自定义修改和项目的 `.spec-helper/` 记录。
-- **从 v5 迁移**　`deep-interview`、`prompt-enhancer` 和 `proof-check` 已并入 `$spec-helper`。直接说“只访谈”“只改写”或“只验收”。
+## 按需安装
+
+```bash
+python3 tools/install.py --list
+python3 tools/install.py --project "/path/to/project" --skill spec-helper --dry-run
+```
+
+将路径替换为已有项目目录，去掉 `--dry-run` 后安装。当前只提供需求助手。目录扩展后可重复传入 `--skill 名称`，或在空白环境使用 `--all`。批量安装遇到已存在的目标会整批停止。
 
 ## Install spec-helper
 
-Use the [Codex installer prompt](README.en.md#install-in-codex) **or** run `python3 tools/install.py --user` from the root of the extracted [source archive](https://github.com/IT-NuanxinPro/BeyondPrompt/archive/refs/tags/v6.0.0.zip). The script uses Python 3.9+ and installs to `~/.agents/skills/spec-helper/`.
+Follow the [Codex instructions](README.en.md#install-in-codex) or extract the [v6.1.0 source](https://github.com/IT-NuanxinPro/BeyondPrompt/archive/refs/tags/v6.1.0.zip) and run `python3 tools/install.py --user` with Python 3.9+. Open the project and try the [read-only check](README.en.md#try-a-read-only-check). Restart Codex if needed.
 
-For one project, run `python3 tools/install.py --project "/path/to/project"` instead. Use an existing project root. Add `--dry-run` to preview the destination. See [other clients](docs/clients.en.md).
+Use one scope throughout. Choose `--user` for `~/.agents/skills`, `--codex-home ~/.codex` for `~/.codex/skills` (substitute your actual Codex home), or `--project "/path/to/project"` for an existing project. [Other clients](docs/clients.en.md) use their own paths. Each command checks only the selected scope.
 
-Open the project in Codex, type `$` and try the [read-only example](README.en.md#try-a-read-only-check). If the skill is missing, restart Codex and check that `SKILL.md` is directly inside `spec-helper/`.
+```bash
+python3 tools/install.py --user --doctor
+python3 tools/install.py --user --upgrade --dry-run
+python3 tools/install.py --user --upgrade
+```
 
-The installer refuses to overwrite files. Before upgrading, check the project, `~/.agents/skills/` and `~/.codex/skills/`. Move only previous BeyondPrompt skills out of discovery paths. Preserve local edits and project logs. In v6, use `$spec-helper` for interviews, prompt rewriting and verification.
+The installer recognizes original v5.0, v5.1 and v6.0 core files. A backup goes to `beyondprompt-backups/spec-helper-before-6.1.0/` beside `skills/`. To undo, run `python3 tools/install.py --user --rollback --dry-run`, then remove `--dry-run` after checking both paths. Rollback moves the backup back. Avoid concurrent edits. Custom files and unknown versions require manual review. The three retired v5 names are reported only. Keep project logs in `.spec-helper/`.
 
----
+Run `python3 tools/install.py --list` to see available skills. Only spec-helper ships in this version. Repeat `--skill NAME` for a selection or use `--all` for a fresh install. Any existing target blocks the entire batch.
 
 ## 离线安装 / Offline install
 
-从 [Release](https://github.com/IT-NuanxinPro/BeyondPrompt/releases/tag/v6.0.0) 下载 `BeyondPrompt-v6.0.0.zip` 和 `SHA256SUMS`。校验后解压，把完整的 `spec-helper/` 放入[目标目录](docs/clients.md)，无需运行安装脚本。
+从 [Release](https://github.com/IT-NuanxinPro/BeyondPrompt/releases/tag/v6.1.0) 下载 `BeyondPrompt-v6.1.0.zip` 和 `SHA256SUMS`。校验后将完整的 `spec-helper/` 放入[目标目录](docs/clients.md)，避免覆盖已有文件。
 
-Download the ZIP and checksum file from the release above. Verify the archive, then extract `spec-helper/` into the [client’s skills directory](docs/clients.en.md). No installer is required.
+Download the ZIP and checksum file together. Verify and extract the complete folder into the [client’s skills directory](docs/clients.en.md). Never extract over an existing installation.
 
 ```bash
 shasum -a 256 -c SHA256SUMS

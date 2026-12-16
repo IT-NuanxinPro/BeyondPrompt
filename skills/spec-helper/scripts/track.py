@@ -44,7 +44,7 @@ def invalidate(s, ids, reason, *, keep_failures=False):
     tasks, reqs = s["tasks"], s["requirements"]
     affected = set(ids)
     while True:
-        more = {k for k,t in tasks.items() if affected.intersection(t["deps"])}
+        more = {k for k,t in tasks.items() if active(s, t) and affected.intersection(t["deps"])}
         if more <= affected:
             break
         affected |= more
@@ -70,7 +70,7 @@ def apply(s, e):
     if op == "init":
         s.update({x:e[x] for x in keys})
     elif op == "reframe":
-        invalidate(s, list(t), "总体目标或范围调整，须重新核对")
+        invalidate(s, [i for i,v in t.items() if active(s,v)], "总体目标或范围调整，须重新核对")
         s.update(title=e["title"], goal=e["goal"], scope=e["scope"], next="")
     elif op == "req":
         require(re.fullmatch(r"R[1-9][0-9]*", k) and k not in r, "需求编号无效或重复")

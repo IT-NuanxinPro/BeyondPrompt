@@ -79,6 +79,18 @@ with TemporaryDirectory() as folder:
     test(submit(dict(op="drop",id="R2",why="已取消"))["ready"]==["T3"],"retire requirement")
     test(submit(work(3),check(3),dict(op="lesson",issue="重复",cause="范围",action="加用例",proof="未验证"),dict(op="next",text="移交"))["complete"],"finish after scope change")
     test(json.loads(subprocess.check_output([sys.executable,str(scripts/"track.py"),p,"status"]))["next"]=="移交","resume in new process")
+    # Dropping R2 must invalidate R3 once, then disconnect the old path.
+    branch = d/"retired.jsonl"
+    branch.write_bytes(p.read_bytes())
+    state = update(branch, load(branch)[0]["rev"], [change])
+    test(summary(state)["accepted"] == 1 and state["requirements"]["R3"]["result"] == "pass"
+         and state["tasks"]["T3"]["status"] == "done", "retired task stops future invalidation")
+    test(load(branch)[0] == state, "retirement survives replay")
+    direct = d/"direct.jsonl"
+    alt = events[:-1] + [dict(events[-1], deps=["T1","T2"])]
+    state = update(direct, 0, alt + [work(1),work(2),work(3),check(3),
+                   dict(op="drop",id="R2",why="取消"),work(3),check(3),change])
+    test(state["tasks"]["T3"]["status"] == "review", "remaining direct path still invalidates")
     for name in ["all","spec","plan","qa","history","lessons"]:
         out=subprocess.check_output([sys.executable,str(scripts/"track.py"),p,"report","--part",name]).decode()
         test("订单" in out and "##" in out,name)

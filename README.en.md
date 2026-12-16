@@ -4,6 +4,10 @@
 
 **Help Codex clarify what to build and check what it delivers.** When you track scope changes with `$spec-helper`, it flags affected tasks for review.
 
+**v6.1.0** · [Release notes](release/v6.1.0.md) · [Check an existing install](INSTALL.md#install-spec-helper)
+
+This release ships only the default skill, `spec-helper`. Interviews, prompt writing, implementation and verification share one entry point. Maintainers can [register and distribute separate skills](docs/releasing.md#扩展目录) for independent workflows.
+
 ## What do you need today?
 
 Start with `$spec-helper` and tell Codex where to stop.
@@ -21,7 +25,7 @@ Send both lines to Codex to install the skill for your user account.
 
 ```text
 $skill-installer Install this skill
-https://github.com/IT-NuanxinPro/BeyondPrompt/tree/v6.0.0/skills/spec-helper
+https://github.com/IT-NuanxinPro/BeyondPrompt/tree/v6.1.0/skills/spec-helper
 ```
 
 ### Try a read-only check

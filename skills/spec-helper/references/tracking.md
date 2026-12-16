@@ -42,7 +42,7 @@ EVENTS
 | check | id, result, evidence | id 用需求号。pass 附实际结果与可重查证据，fail 附失败现象，open 写未验证原因。脚本校验结构，证据真实性由执行者核对。 |
 | change | id, text, accept, why | 更新需求和验收条件，关联任务和下游任务重开，旧通过结果作废。 |
 | revise | id, text, why | 修订任务描述，保留编号和历史，触发复查。 |
-| drop | id, why | 仅对确认取消的需求使用。保留历史，核对下游能否脱离已取消的依赖。 |
+| drop | id, why | 仅对确认取消的需求使用。取消当次重开下游任务。复验后，后续变更只沿仍有效的依赖传递。保留历史，核对下游是否还有其他依赖。 |
 | decision | text, why | 记录用户决定或明确标为实施假设。改选时引用被替代的决定。 |
 | lesson | issue, cause, action, proof | 问题、根因、已做的预防措施、实际验证或明确未验证。 |
 | next | text | 放在批次最后。写可执行的下一步或已验收后的状态。 |

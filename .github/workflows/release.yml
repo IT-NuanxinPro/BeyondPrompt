@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Tag matching VERSION, e.g. v5.1.0"
+        description: "Tag matching VERSION, e.g. v6.1.0"
         type: string
         required: true
   push:
@@ -44,5 +44,5 @@ jobs:
             gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$TAG" -f sha="$GITHUB_SHA"
           fi
           gh release create "$TAG" dist/*-"$TAG".zip dist/SHA256SUMS \
-            --verify-tag --repo "$GITHUB_REPOSITORY" --title "BeyondPrompt $TAG · Modular Skills" \
+            --verify-tag --repo "$GITHUB_REPOSITORY" --title "BeyondPrompt $TAG" \
             --notes-file "release/$TAG.md"

@@ -4,6 +4,10 @@
 
 **让 Codex 先问清需求，做完逐项验收。** 用 `$spec-helper` 记录变更，自动标出要复查的任务。
 
+**v6.1.0** · [版本说明](release/v6.1.0.md) · [已有安装？先检查再升级](INSTALL.md#升级与回滚)
+
+默认安装需求助手。访谈、改写、实施和验收沿用一个入口。以后有独立使用场景的 Skill 可以[单独注册与发布](docs/releasing.md#扩展目录)。本版只发布需求助手。
+
 ## 现在该怎么用？
 
 只需一个 `$spec-helper`。在它后面说清楚这次要做到哪一步。
@@ -17,11 +21,11 @@
 
 ## 安装到 Codex
 
-把下面两行一起发给 Codex，安装到个人技能目录。
+首次安装，把下面两行一起发给 Codex，安装到个人技能目录。
 
 ```text
 $skill-installer 请安装以下技能
-https://github.com/IT-NuanxinPro/BeyondPrompt/tree/v6.0.0/skills/spec-helper
+https://github.com/IT-NuanxinPro/BeyondPrompt/tree/v6.1.0/skills/spec-helper
 ```
 
 ### 试一次只读验收

@@ -2,6 +2,13 @@
 
 [简体中文](README.md) · [English](README.en.md)
 
+## [v6.1.0](release/v6.1.0.md)
+
+- 保留需求助手统一入口。独立 Skill 可按目录选装、组合安装、分别打包。当前仅发布 spec-helper。
+- 新增安装诊断、已知版本备份升级与回滚。修复取消的任务仍传递后续验收失效的问题。
+- Keep one workflow in spec-helper. The catalog supports optional skills, batch installs and individual packages. Only spec-helper ships today.
+- Inspect, upgrade and restore recognized installs. Retired tasks no longer propagate subsequent changes.
+
 ## [v6.0.0](release/v6.0.0.md)
 
 - 统一为 `$spec-helper`，访谈、改写和只读验收按需加载。新增最小试跑与优化对照。已授权修复时，复现失败、补工程约束并复测。
