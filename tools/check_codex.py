@@ -1,4 +1,5 @@
 """Ask the installed Codex CLI to discover a skill in a disposable project. No model call."""
+import argparse
 import json
 import os
 from pathlib import Path
@@ -12,6 +13,10 @@ from catalog import CATALOG
 from install import install_many
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--skill", choices=CATALOG, help="Check one skill in an otherwise empty project")
+    args = parser.parse_args()
+    names = [args.skill] if args.skill else CATALOG
     exe = shutil.which("codex")
     if not exe:
         raise SystemExit("Install Codex CLI first.")
@@ -21,7 +26,7 @@ def main():
         home = base / "home"
         for p in [project,home / ".codex"]:
             p.mkdir(parents=True)
-        expected = {p.name: p / "SKILL.md" for p in install_many(project, "codex", CATALOG)}
+        expected = {p.name: p / "SKILL.md" for p in install_many(project, "codex", names)}
         opts = dict(os.environ,HOME=str(home),CODEX_HOME=str(home/".codex"))
         for k in ("OPENAI_API_KEY","CODEX_API_KEY"):
             opts.pop(k,None)

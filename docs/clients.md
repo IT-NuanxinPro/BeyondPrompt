@@ -8,12 +8,14 @@
 python3 tools/install.py --client claude --project "/path/to/project"
 ```
 
+默认名称是 `spec-helper`。只装故障诊断时追加 `--skill bug-hunter`。在空白目录安装全部五项时追加 `--all`。
+
 | 客户端 | `--client` | 项目内的安装目录 |
 | --- | --- | --- |
-| [Codex](https://developers.openai.com/codex/skills/) | `codex` | `.agents/skills/spec-helper/` |
-| [Claude Code](https://code.claude.com/docs/en/skills) | `claude` | `.claude/skills/spec-helper/` |
-| [Gemini CLI](https://geminicli.com/docs/cli/skills/) | `gemini` | `.gemini/skills/spec-helper/` |
-| [GitHub Copilot](https://code.visualstudio.com/docs/agent-customization/agent-skills) | `copilot` | `.github/skills/spec-helper/` |
+| [Codex](https://developers.openai.com/codex/skills/) | `codex` | `.agents/skills/<name>/` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `claude` | `.claude/skills/<name>/` |
+| [Gemini CLI](https://geminicli.com/docs/cli/skills/) | `gemini` | `.gemini/skills/<name>/` |
+| [GitHub Copilot](https://code.visualstudio.com/docs/agent-customization/agent-skills) | `copilot` | `.github/skills/<name>/` |
 
 在目标客户端的技能列表里选中 `spec-helper`，试着说“我想做订单导出。先采访我，一次只问一个问题”。第一轮应当只提问，不修改项目。
 

@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Tag matching VERSION, e.g. v6.1.0"
+        description: "Tag matching VERSION, e.g. v6.2.0"
         type: string
         required: true
   push:
@@ -33,6 +33,7 @@ jobs:
           test -s "release/$TAG.md"
           python tests/check.py
           python tests/modules.py
+          python tests/specialists.py
           python tools/demo.py
           python tools/package.py
           (cd dist && sha256sum -c SHA256SUMS)

@@ -2,6 +2,13 @@
 
 [简体中文](README.md) · [English](README.en.md)
 
+## [v6.2.0](release/v6.2.0.md)
+
+- 新增四个独立 Skill。项目架构分析追踪依赖，代码审查定位变更，故障诊断统计对照试验，性能优化核验配对数据。
+- 保持需求助手与默认安装行为不变。提供五个独立包和全套包。新增从独立 ZIP 运行工具的测试。
+- Four standalone skills cover architecture, review, troubleshooting and performance. Each ships with its own utility and guide.
+- The default core is unchanged. Five individual packages and one bundle are available. New tests exercise helpers from isolated ZIPs.
+
 ## [v6.1.0](release/v6.1.0.md)
 
 - 保留需求助手统一入口。独立 Skill 可按目录选装、组合安装、分别打包。当前仅发布 spec-helper。

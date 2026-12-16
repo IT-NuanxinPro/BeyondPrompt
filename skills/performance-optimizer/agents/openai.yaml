@@ -1,0 +1,6 @@
+interface:
+  display_name: "性能优化 · Performance Optimizer"
+  short_description: "建立可比基线，核对正确性、耗时和尾延迟，报告优化差距"
+  default_prompt: "用 $performance-optimizer 找出最慢环节，先测基线，按同一输入核对优化前后的性能和正确性。"
+policy:
+  allow_implicit_invocation: false

@@ -2,33 +2,42 @@
 
 [English](README.en.md) · [安装与升级](INSTALL.md) · [实战示例](docs/codex.md) · [其他客户端](docs/clients.md) · [MIT](LICENSE)
 
-**让 Codex 先问清需求，做完逐项验收。** 用 `$spec-helper` 记录变更，自动标出要复查的任务。
+**给 Codex 的五个独立 Skill。** 从说清需求到分析架构、审查代码、排查故障和优化性能，按任务选一个就能用。
 
-**v6.1.0** · [版本说明](release/v6.1.0.md) · [已有安装？先检查再升级](INSTALL.md#升级与回滚)
+[版本说明 v6.2.0](release/v6.2.0.md) · [装全套或补装四项](INSTALL.md#按需安装) · [实战示例](docs/codex.md) · [五件套 ZIP](https://github.com/IT-NuanxinPro/BeyondPrompt/releases/download/v6.2.0/BeyondPrompt-v6.2.0.zip)
 
-默认安装需求助手。访谈、改写、实施和验收沿用一个入口。以后有独立使用场景的 Skill 可以[单独注册与发布](docs/releasing.md#扩展目录)。本版只发布需求助手。
+## 选一个就能用
 
-## 现在该怎么用？
+点击名称可打开该版本的技能目录。四个专项 Skill 在 Codex 中默认需要点名调用，各自都能脱离需求助手运行。
 
-只需一个 `$spec-helper`。在它后面说清楚这次要做到哪一步。
-
-| 你要做的事 | 用法 | 直接试一句 |
+| Skill | 直接发给 Codex | 单独下载 |
 | --- | --- | --- |
-| 从想法做到交付 | [需求助手](skills/spec-helper/SKILL.md) | 把订单导出做完，解析实际文件，给我验收证据。 |
-| 有想法，说不清 | [需求访谈](skills/spec-helper/references/interview.md) | 我想做订单导出。你来采访我，一次问一个问题。 |
-| 准备发给另一个 AI | [提示词改写](skills/spec-helper/references/rewrite.md) | 把“导出全部筛选结果，保留脱敏”写成独立提示词。 |
-| 已有成果，想核实 | [只读验收](skills/spec-helper/references/verification.md) | 检查这 23 条订单有没有遗漏或重复，别改文件。 |
+| [需求助手](https://github.com/IT-NuanxinPro/BeyondPrompt/tree/v6.2.0/skills/spec-helper) | `$spec-helper 把订单导出需求问清楚，先别写代码。` | [ZIP](https://github.com/IT-NuanxinPro/BeyondPrompt/releases/download/v6.2.0/spec-helper-v6.2.0.zip) |
+| [项目架构分析](https://github.com/IT-NuanxinPro/BeyondPrompt/tree/v6.2.0/skills/project-architect) | `$project-architect 分页改成游标会影响哪些调用方？给源码依据和重测清单。` | [ZIP](https://github.com/IT-NuanxinPro/BeyondPrompt/releases/download/v6.2.0/project-architect-v6.2.0.zip) |
+| [代码审查](https://github.com/IT-NuanxinPro/BeyondPrompt/tree/v6.2.0/skills/code-reviewer) | `$code-reviewer 只审当前改动。查一下不足一页时会不会漏单，标出行号。` | [ZIP](https://github.com/IT-NuanxinPro/BeyondPrompt/releases/download/v6.2.0/code-reviewer-v6.2.0.zip) |
+| [故障诊断](https://github.com/IT-NuanxinPro/BeyondPrompt/tree/v6.2.0/skills/bug-hunter) | `$bug-hunter 订单导出偶尔空白。先帮我复现，找出成功和失败的第一个差异。` | [ZIP](https://github.com/IT-NuanxinPro/BeyondPrompt/releases/download/v6.2.0/bug-hunter-v6.2.0.zip) |
+| [性能优化](https://github.com/IT-NuanxinPro/BeyondPrompt/tree/v6.2.0/skills/performance-optimizer) | `$performance-optimizer 目标提速两倍。先量基线，核对前后订单编号、顺序、错误和延迟。` | [ZIP](https://github.com/IT-NuanxinPro/BeyondPrompt/releases/download/v6.2.0/performance-optimizer-v6.2.0.zip) |
 
 ## 安装到 Codex
 
-首次安装，把下面两行一起发给 Codex，安装到个人技能目录。
+只装一个时，把下面两行发给 Codex。链接可替换成上表任一技能目录。以代码审查为例。
 
 ```text
 $skill-installer 请安装以下技能
-https://github.com/IT-NuanxinPro/BeyondPrompt/tree/v6.1.0/skills/spec-helper
+https://github.com/IT-NuanxinPro/BeyondPrompt/tree/v6.2.0/skills/code-reviewer
+```
+
+想一次装齐，可以直接复制这段。v6.1.0 的需求助手内容保持不变。
+
+```text
+请按 https://github.com/IT-NuanxinPro/BeyondPrompt 的 v6.2.0 版 INSTALL.md，
+检查个人 Codex 技能目录，补齐五个 Skill。只装缺少的，保留同名目录和项目记录。
+结束后列出安装位置，逐个验证 Codex 能否识别。
 ```
 
 ### 试一次只读验收
+
+安装了需求助手后，可以用三条模拟订单试一遍。
 
 ```text
 $spec-helper 只验收，不改文件。每个订单应当恰好导出一次。
@@ -45,7 +54,7 @@ $spec-helper 只验收，不改文件。每个订单应当恰好导出一次。
 
 在仓库根目录运行 `python3 tools/demo.py` 即可复现图中的变化。[示例](tools/demo.py)使用模拟订单，无需安装 Codex。
 
-## 第一天就能用的五句话
+## 需求助手的五种用法
 
 | 你想做什么 | 发给 Codex |
 | --- | --- |
@@ -57,7 +66,7 @@ $spec-helper 只验收，不改文件。每个订单应当恰好导出一次。
 
 **行为边界**　只有想法时先整理，明确要求实施才改代码。只验收时不修改项目和日志。
 
-## 能力和文件
+## 需求助手的能力和文件
 
 | 能力 | 实际产物 |
 | --- | --- |

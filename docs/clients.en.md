@@ -8,12 +8,14 @@ From the BeyondPrompt repository, replace the client and target project path in 
 python3 tools/install.py --client claude --project "/path/to/project"
 ```
 
+The default name is `spec-helper`. Add `--skill bug-hunter` for the standalone diagnostic skill or `--all` for a fresh installation of all five.
+
 | Client | `--client` | Directory inside the project |
 | --- | --- | --- |
-| [Codex](https://developers.openai.com/codex/skills/) | `codex` | `.agents/skills/spec-helper/` |
-| [Claude Code](https://code.claude.com/docs/en/skills) | `claude` | `.claude/skills/spec-helper/` |
-| [Gemini CLI](https://geminicli.com/docs/cli/skills/) | `gemini` | `.gemini/skills/spec-helper/` |
-| [GitHub Copilot](https://code.visualstudio.com/docs/agent-customization/agent-skills) | `copilot` | `.github/skills/spec-helper/` |
+| [Codex](https://developers.openai.com/codex/skills/) | `codex` | `.agents/skills/<name>/` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `claude` | `.claude/skills/<name>/` |
+| [Gemini CLI](https://geminicli.com/docs/cli/skills/) | `gemini` | `.gemini/skills/<name>/` |
+| [GitHub Copilot](https://code.visualstudio.com/docs/agent-customization/agent-skills) | `copilot` | `.github/skills/<name>/` |
 
 Select `spec-helper` in your client and ask “I want an order export. Interview me one question at a time.” Expect one question and no project changes.
 

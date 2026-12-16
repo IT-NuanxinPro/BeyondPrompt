@@ -1,0 +1,6 @@
+interface:
+  display_name: "故障诊断 · Bug Hunter"
+  short_description: "缩小故障范围，用对照实验定位原因，获准修复后补回归测试"
+  default_prompt: "用 $bug-hunter 先复现并定位故障，给出区分不同原因的最小实验，先不修改代码。"
+policy:
+  allow_implicit_invocation: false

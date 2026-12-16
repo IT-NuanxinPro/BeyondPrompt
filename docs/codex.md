@@ -2,6 +2,51 @@
 
 [首页](../README.md) · [English](codex.en.md) · [安装](../INSTALL.md)
 
+## 同一张订单表，四种独立任务
+
+按手上的材料选一条就能开始。四个专项 Skill 不要求按顺序执行。没有安装需求助手也能用。下面的数据均为模拟样例。
+
+### 已有代码，准备改接口
+
+```text
+$project-architect 我准备把订单列表从页码分页换成游标。
+只读查一下列表、下载和后台任务有没有复用同一个查询方法。
+标出实际调用位置、哪些是推测，以及要重跑哪些测试。
+```
+
+期望看见每条结论的路径依据。没有找到后台任务时应写明检查范围。[如何反查依赖](../skills/project-architect/references/guide.md)
+
+### 手头有一份改动
+
+```text
+$code-reviewer 审查这个 Python 变更。每页 10 条，必须导出全部订单。
+原来是 while start < len(rows)，现在是 while start + size <= len(rows)。
+每次取 rows[start:start+size]，再把 start 增加 size。只审查，不修改。
+```
+
+可核对的反例是 9 条全部遗漏，11 条只保留前 10 条。没有文件时不能虚构行号。[如何定位补丁](../skills/code-reviewer/references/guide.md)
+
+### 手头只有故障记录
+
+```text
+$bug-hunter 同一台设备，旧版连 Wi-Fi 三次成功。新版用蜂窝网络两次失败，
+另一次缺日志。能确定是版本问题吗？请给最小对照实验，先不修。
+```
+
+版本和网络同时变化，应补两组交叉对照。未知结果单列。[如何统计试验](../skills/bug-hunter/references/guide.md)
+
+### 有人说已经提速两倍
+
+```text
+$performance-optimizer 同一机器和负载，5 批各 101 条。
+旧版耗时 105、103、102、104、101 毫秒。新版 39、40、38、42、41 毫秒。
+第三批少了最后一条，其他一致。能验收吗？
+```
+
+中位数为 103 和 40 毫秒。漏单使正确性不达标，应先修复再重测。[如何核对性能](../skills/performance-optimizer/references/guide.md)
+
+## 使用需求助手
+
 告诉 `$spec-helper` 你要什么、这次做到哪一步。下面的例子可以单独用。
 
 ## 从一个想法开始

@@ -20,5 +20,6 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python tests/check.py
       - run: python tests/modules.py
+      - run: python tests/specialists.py
       - run: python tools/package.py
       - run: cd dist && sha256sum -c SHA256SUMS

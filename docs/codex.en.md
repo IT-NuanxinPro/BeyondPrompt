@@ -1,6 +1,51 @@
-# Using spec-helper in Codex
+# Using BeyondPrompt in Codex
 
 [Home](../README.en.md) · [简体中文](codex.md) · [Install](../INSTALL.md)
+
+## Four independent tasks
+
+Use any specialist on its own. These examples use synthetic data. No core install or previous step is required.
+
+### Plan a change
+
+```text
+$project-architect We are switching from page numbers to cursors. Read the project
+and identify which list, download and background operations share the query.
+Cite the source locations and tests. Make no changes.
+```
+
+Expect a trace for each confirmed dependency. Report uncertain links separately. [Impact guide](../skills/project-architect/references/guide.md)
+
+### Review a change
+
+```text
+$code-reviewer Review only. Our Python export changed its loop condition from
+while start < len(rows) to while start + size <= len(rows). Each step takes
+rows[start:start+size] and increments start by size. All orders must ship, size is 10.
+```
+
+Nine orders produce an empty result. Eleven produce ten. No file was supplied, so no source line can be cited. [Diff guide](../skills/code-reviewer/references/guide.md)
+
+### Diagnose a failure
+
+```text
+$bug-hunter Same device. Old build on Wi-Fi succeeded three times. New build on cellular
+failed twice, with a third result unknown. Is this a regression? Propose the smallest experiment.
+```
+
+The build and network both changed. Check the missing combinations and report unknowns separately. [Trial guide](../skills/bug-hunter/references/guide.md)
+
+### Verify a speed claim
+
+```text
+$performance-optimizer Same machine and load, five batches of 101 orders each.
+Before in ms: 105, 103, 102, 104, 101. After in ms: 39, 40, 38, 42, 41.
+Batch three lost its last order. All other outputs match. Did we meet the 2× goal?
+```
+
+Medians are 103 and 40 ms. A missing order invalidates the claim. [Measurement guide](../skills/performance-optimizer/references/guide.md)
+
+## Use spec-helper
 
 Tell `$spec-helper` what you need and where to stop. You can use each example independently.
 

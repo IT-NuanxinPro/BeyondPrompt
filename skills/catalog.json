@@ -11,5 +11,37 @@
       "scripts/inspect_project.py",
       "scripts/track.py"
     ]
+  },
+  "project-architect": {
+    "zh": "项目架构分析",
+    "en": "Project Architect",
+    "extra": [
+      "references/guide.md",
+      "scripts/impact.py"
+    ]
+  },
+  "code-reviewer": {
+    "zh": "代码审查",
+    "en": "Code Reviewer",
+    "extra": [
+      "references/guide.md",
+      "scripts/hunks.py"
+    ]
+  },
+  "bug-hunter": {
+    "zh": "故障诊断",
+    "en": "Bug Hunter",
+    "extra": [
+      "references/guide.md",
+      "scripts/trials.py"
+    ]
+  },
+  "performance-optimizer": {
+    "zh": "性能优化",
+    "en": "Performance Optimizer",
+    "extra": [
+      "references/guide.md",
+      "scripts/compare.py"
+    ]
   }
 }

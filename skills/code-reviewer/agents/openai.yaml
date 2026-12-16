@@ -1,0 +1,6 @@
+interface:
+  display_name: "代码审查 · Code Reviewer"
+  short_description: "对照基线审查代码改动，给出可复现的回归、行号与测试建议"
+  default_prompt: "用 $code-reviewer 审查当前改动，按影响排序，指出回归的触发条件和文件行号，不改代码。"
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,6 @@
+interface:
+  display_name: "项目架构分析 · Project Architect"
+  short_description: "追踪项目入口、模块依赖、数据流和改动影响，标明源码依据"
+  default_prompt: "用 $project-architect 从一个真实操作出发，只读梳理调用链、数据流、依赖和测试缺口。"
+policy:
+  allow_implicit_invocation: false

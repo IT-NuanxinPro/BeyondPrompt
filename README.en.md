@@ -2,33 +2,42 @@
 
 [简体中文](README.md) · [Install or upgrade](INSTALL.md#install-spec-helper) · [Examples](docs/codex.en.md) · [Other clients](docs/clients.en.md) · [MIT](LICENSE)
 
-**Help Codex clarify what to build and check what it delivers.** When you track scope changes with `$spec-helper`, it flags affected tasks for review.
+**Five independent skills for Codex.** Clarify a request, trace code, review changes, diagnose a failure or measure performance. Each skill works on its own.
 
-**v6.1.0** · [Release notes](release/v6.1.0.md) · [Check an existing install](INSTALL.md#install-spec-helper)
+[Release v6.2.0](release/v6.2.0.md) · [Install all five or add four](INSTALL.md#install-spec-helper) · [Examples](docs/codex.en.md) · [All five in one ZIP](https://github.com/IT-NuanxinPro/BeyondPrompt/releases/download/v6.2.0/BeyondPrompt-v6.2.0.zip)
 
-This release ships only the default skill, `spec-helper`. Interviews, prompt writing, implementation and verification share one entry point. Maintainers can [register and distribute separate skills](docs/releasing.md#扩展目录) for independent workflows.
+## Choose a skill
 
-## What do you need today?
+Use the name in the example to invoke a specialist explicitly. Each skill link points to the folder for the pinned release.
 
-Start with `$spec-helper` and tell Codex where to stop.
-
-| Your goal | How to use it | Try this |
+| Skill | Try this in Codex | Download |
 | --- | --- | --- |
-| Deliver a feature | [End-to-end work](skills/spec-helper/SKILL.md) | Build the order export, parse the file and show what passed. |
-| Clarify an idea | [Interview](skills/spec-helper/references/interview.md) | I need an order export. Interview me one question at a time. |
-| Hand off to another AI | [Prompt writing](skills/spec-helper/references/rewrite.md) | Turn “export all filtered orders and preserve masking” into a standalone prompt. |
-| Verify existing work | [Read-only check](skills/spec-helper/references/verification.md) | Check these 23 orders for missing or duplicate IDs. Leave files untouched. |
+| [Spec Helper](https://github.com/IT-NuanxinPro/BeyondPrompt/tree/v6.2.0/skills/spec-helper) | `$spec-helper Interview me about exporting orders. No implementation yet.` | [ZIP](https://github.com/IT-NuanxinPro/BeyondPrompt/releases/download/v6.2.0/spec-helper-v6.2.0.zip) |
+| [Project Architect](https://github.com/IT-NuanxinPro/BeyondPrompt/tree/v6.2.0/skills/project-architect) | `$project-architect Trace who depends on pagination before moving to cursors. Cite source and tests.` | [ZIP](https://github.com/IT-NuanxinPro/BeyondPrompt/releases/download/v6.2.0/project-architect-v6.2.0.zip) |
+| [Code Reviewer](https://github.com/IT-NuanxinPro/BeyondPrompt/tree/v6.2.0/skills/code-reviewer) | `$code-reviewer Review the current diff for missing orders on a partial page. Cite lines.` | [ZIP](https://github.com/IT-NuanxinPro/BeyondPrompt/releases/download/v6.2.0/code-reviewer-v6.2.0.zip) |
+| [Bug Hunter](https://github.com/IT-NuanxinPro/BeyondPrompt/tree/v6.2.0/skills/bug-hunter) | `$bug-hunter The export is sometimes empty. Locate the first divergence between good and bad runs.` | [ZIP](https://github.com/IT-NuanxinPro/BeyondPrompt/releases/download/v6.2.0/bug-hunter-v6.2.0.zip) |
+| [Performance Optimizer](https://github.com/IT-NuanxinPro/BeyondPrompt/tree/v6.2.0/skills/performance-optimizer) | `$performance-optimizer Target a 2× speedup. Measure first and check IDs, order, errors and latency.` | [ZIP](https://github.com/IT-NuanxinPro/BeyondPrompt/releases/download/v6.2.0/performance-optimizer-v6.2.0.zip) |
 
 ## Install in Codex
 
-Send both lines to Codex to install the skill for your user account.
+For one skill, send both lines to Codex. Replace the link with any skill folder above. This example installs just the reviewer.
 
 ```text
 $skill-installer Install this skill
-https://github.com/IT-NuanxinPro/BeyondPrompt/tree/v6.1.0/skills/spec-helper
+https://github.com/IT-NuanxinPro/BeyondPrompt/tree/v6.2.0/skills/code-reviewer
+```
+
+To install all five or keep an existing core, send this request. The core in v6.1.0 is unchanged.
+
+```text
+Install the five skills from https://github.com/IT-NuanxinPro/BeyondPrompt at v6.2.0 for my Codex user account.
+Follow INSTALL.md, check existing locations and add only missing skills. Keep all existing files and project logs.
+Report the installation paths and which skills Codex can discover.
 ```
 
 ### Try a read-only check
+
+With the optional `spec-helper` installed, try this small example.
 
 ```text
 $spec-helper Verify only. Leave files untouched. Each order must appear exactly once.
@@ -45,7 +54,7 @@ The previous test covered 10 orders on page 2. The new export needs a check agai
 
 Run `python3 tools/demo.py` from the repository root to reproduce this change. The [demo](tools/demo.py) uses sample orders and runs without Codex.
 
-## Five ways to start
+## Five ways to use spec-helper
 
 | Goal | Send to Codex |
 | --- | --- |
@@ -57,7 +66,7 @@ Run `python3 tools/demo.py` from the repository root to reproduce this change. T
 
 An idea starts a draft. Ask explicitly for implementation. Verification alone leaves project files and logs unchanged.
 
-## Capabilities and files
+## Inside spec-helper
 
 | Capability | What you get |
 | --- | --- |
