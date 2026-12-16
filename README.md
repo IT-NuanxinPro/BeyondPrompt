@@ -6,21 +6,63 @@
 
 [版本说明 v6.2.0](release/v6.2.0.md) · [装全套或补装四项](INSTALL.md#按需安装) · [实战示例](docs/codex.md) · [五件套 ZIP](https://github.com/IT-NuanxinPro/BeyondPrompt/releases/download/v6.2.0/BeyondPrompt-v6.2.0.zip)
 
-## 选一个就能用
+## 常用场景与提示词
 
-点击名称可打开该版本的技能目录。四个专项 Skill 在 Codex 中默认需要点名调用，各自都能脱离需求助手运行。
+按场景选一行，把中间一列连同 `$` 开头的指令一起复制给 Codex。排查故障时附上报错和操作步骤，优化性能时说明哪个操作慢。
 
-| Skill | 直接发给 Codex | 单独下载 |
+| 使用场景 | 直接复制给 Codex | 下载 |
 | --- | --- | --- |
-| [需求助手](https://github.com/IT-NuanxinPro/BeyondPrompt/tree/v6.2.0/skills/spec-helper) | `$spec-helper 把订单导出需求问清楚，先别写代码。` | [ZIP](https://github.com/IT-NuanxinPro/BeyondPrompt/releases/download/v6.2.0/spec-helper-v6.2.0.zip) |
-| [项目架构分析](https://github.com/IT-NuanxinPro/BeyondPrompt/tree/v6.2.0/skills/project-architect) | `$project-architect 分页改成游标会影响哪些调用方？给源码依据和重测清单。` | [ZIP](https://github.com/IT-NuanxinPro/BeyondPrompt/releases/download/v6.2.0/project-architect-v6.2.0.zip) |
-| [代码审查](https://github.com/IT-NuanxinPro/BeyondPrompt/tree/v6.2.0/skills/code-reviewer) | `$code-reviewer 只审当前改动。查一下不足一页时会不会漏单，标出行号。` | [ZIP](https://github.com/IT-NuanxinPro/BeyondPrompt/releases/download/v6.2.0/code-reviewer-v6.2.0.zip) |
-| [故障诊断](https://github.com/IT-NuanxinPro/BeyondPrompt/tree/v6.2.0/skills/bug-hunter) | `$bug-hunter 订单导出偶尔空白。先帮我复现，找出成功和失败的第一个差异。` | [ZIP](https://github.com/IT-NuanxinPro/BeyondPrompt/releases/download/v6.2.0/bug-hunter-v6.2.0.zip) |
-| [性能优化](https://github.com/IT-NuanxinPro/BeyondPrompt/tree/v6.2.0/skills/performance-optimizer) | `$performance-optimizer 目标提速两倍。先量基线，核对前后订单编号、顺序、错误和延迟。` | [ZIP](https://github.com/IT-NuanxinPro/BeyondPrompt/releases/download/v6.2.0/performance-optimizer-v6.2.0.zip) |
+| **需求说不清**<br>[需求助手](https://github.com/IT-NuanxinPro/BeyondPrompt/tree/v6.2.0/skills/spec-helper) | `$spec-helper 我有个想法，但还没想清楚。先采访我，一次只问一个关键问题。问清后整理成需求和验收标准，先别写代码。` | [ZIP](https://github.com/IT-NuanxinPro/BeyondPrompt/releases/download/v6.2.0/spec-helper-v6.2.0.zip) |
+| **接手陌生项目**<br>[项目架构分析](https://github.com/IT-NuanxinPro/BeyondPrompt/tree/v6.2.0/skills/project-architect) | `$project-architect 帮我梳理这个项目的技术架构、核心业务、模块依赖和关键调用链。指出架构隐患，给出源码依据，先不要修改。` | [ZIP](https://github.com/IT-NuanxinPro/BeyondPrompt/releases/download/v6.2.0/project-architect-v6.2.0.zip) |
+| **提交代码前审查**<br>[代码审查](https://github.com/IT-NuanxinPro/BeyondPrompt/tree/v6.2.0/skills/code-reviewer) | `$code-reviewer 审查我本次所有改动，重点检查业务逻辑、数据一致性和回归风险。标出具体文件、行号和触发条件，先不要修改。` | [ZIP](https://github.com/IT-NuanxinPro/BeyondPrompt/releases/download/v6.2.0/code-reviewer-v6.2.0.zip) |
+| **遇到疑难杂症**<br>[故障诊断](https://github.com/IT-NuanxinPro/BeyondPrompt/tree/v6.2.0/skills/bug-hunter) | `$bug-hunter 这个问题偶尔出现。先复现、缩小范围，定位根因后再修复。补充回归测试，给出修复前后的结果。` | [ZIP](https://github.com/IT-NuanxinPro/BeyondPrompt/releases/download/v6.2.0/bug-hunter-v6.2.0.zip) |
+| **挑战性能极限**<br>[性能优化](https://github.com/IT-NuanxinPro/BeyondPrompt/tree/v6.2.0/skills/performance-optimizer) | `$performance-optimizer 挑战提速 10 倍，保持原有业务行为。先测基线，再优化，用相同输入核对结果，给出前后实测数据和离目标的差距。` | [ZIP](https://github.com/IT-NuanxinPro/BeyondPrompt/releases/download/v6.2.0/performance-optimizer-v6.2.0.zip) |
+
+<details>
+<summary>展开后可逐条复制完整提示词</summary>
+
+**需求说不清**
+
+```text
+$spec-helper 我有个想法，但还没想清楚。
+先采访我，一次只问一个关键问题。
+问清后整理成需求和验收标准，先别写代码。
+```
+
+**接手陌生项目**
+
+```text
+$project-architect 帮我梳理这个项目的技术架构、核心业务、模块依赖和关键调用链。
+指出架构隐患，给出源码依据，先不要修改。
+```
+
+**提交代码前审查**
+
+```text
+$code-reviewer 审查我本次所有改动，重点检查业务逻辑、数据一致性和回归风险。
+标出具体文件、行号和触发条件，先不要修改。
+```
+
+**遇到疑难杂症**
+
+```text
+$bug-hunter 这个问题偶尔出现。
+先复现、缩小范围，定位根因后再修复。
+补充回归测试，给出修复前后的结果。
+```
+
+**挑战性能极限**
+
+```text
+$performance-optimizer 挑战提速 10 倍，保持原有业务行为。
+先测基线，再优化，用相同输入核对结果，给出前后实测数据和离目标的差距。
+```
+
+</details>
 
 ## 安装到 Codex
 
-只装一个时，把下面两行发给 Codex。链接可替换成上表任一技能目录。以代码审查为例。
+只装一个时，把下面两行发给 Codex。点击上表场景下方的技能名称，复制对应的目录链接即可替换第二行。以代码审查为例。
 
 ```text
 $skill-installer 请安装以下技能
