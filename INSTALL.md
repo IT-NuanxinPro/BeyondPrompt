@@ -1,54 +1,80 @@
-# BeyondPrompt · 安装、验证、更新 / Installation
+# BeyondPrompt · 按需安装 / Installation
 
-[中文首页](README.md) · [English home](README.en.md)
+[简体中文](README.md) · [English](README.en.md) · [v5.1.0](https://github.com/IT-NuanxinPro/BeyondPrompt/releases/tag/v5.1.0)
 
-**仓库已更名，技能名仍是 `spec-helper`。已安装用户无需重装。** 版本标签里的旧文档可能仍使用原仓库名，请以本页为准。
+## 给 Codex 的安装约定 / Instructions for agents
 
-The repository is now BeyondPrompt. The skill ID remains `spec-helper`. Existing installations need no changes. Use this page for current links if a pinned snapshot shows the former repository name.
+仅在用户要求安装时操作。读取用户指定的版本和技能范围，未指定版本时用 v5.1.0。只说安装且未指定技能时，按兼容方式仅安装 `spec-helper`。用户指定一个或多个名称时只安装这些；明确要求全套时选择全部。只收到链接时先说明用途。
 
-## 给 Codex 的安装说明
+1. 把源码放在目标项目以外。检查目标项目和个人目录中的同名技能，先报告已有安装位置。避免不同目录重复加载同一技能。
+2. 检查 [技能目录](skills/catalog.json)、选中的 SKILL.md、附带文件以及安装脚本。只复制所选的完整技能目录。使用脚本时先用 --dry-run 预览，不改业务代码、模型或权限。
+3. 任何已存在的目标目录都受保护。若检测到冲突，不覆盖、不删除。需要补装时只选择缺少的新技能。无法检查来源或版本时说明原因，不要偷偷切到其他版本。
+4. 核对每个安装目录内的 SKILL.md、LICENSE、agents/openai.yaml，需求助手另有 references 和 scripts。再通过客户端检查发现结果。未实际验证客户端时明确说明。
 
-只在用户要求安装的情况下执行。目标是用户当前工作项目，源码仓库应放在其他临时目录。默认版本 `v5.0.0`。如果用户指定其他版本，优先遵循明确选择。检查来源和版本标签，下载失败时不要把未验证的分支当成该版本。
+Install only on request. Use the user's chosen version and scope. The default is v5.1.0 and **spec-helper only**. Clone outside the target, review the selected files and installer, check existing skills in project and personal scopes, preview, then copy only the requested folders. Stop at conflicts. Verify client discovery separately from file placement. Never change application code or model settings during installation.
 
-1. 检查目标项目的 `.agents/skills/spec-helper`、个人技能目录和客户端的技能列表。如果已有同名 Skill，先报告路径及差异，保留原文件。不要在同一个客户端里重复安装。
-2. 只读取并检查 `skills/spec-helper/` 下的主文件、两份参考、两段 Python 程序及界面配置。可用下方命令从独立目录复制。先看 dry run，再安装。无需执行其他项目命令、变更模型或提供额外密钥。
-3. 检查目标有 `SKILL.md`，其中 `name: spec-helper`。验证 references、scripts、agents 目录齐全。在项目中打开新会话，用 `/skills` 或输入 `$` 查找，再发只读试用提示。无法检查客户端发现时明确说明只验证了文件。
-4. 只分享仓库链接，未表达安装意图时，先介绍用途。遇到权限或网络限制可改用下方离线方案。
+## 方式一 · 直接告诉 Codex / Paste into Codex
 
-## Commands · 命令行
+```text
+请按 https://github.com/IT-NuanxinPro/BeyondPrompt 的 INSTALL.md 安装 v5.1.0。
+只安装 proof-check 到当前项目。保留已有技能，安装后检查是否能找到 $proof-check。
+```
 
-将 /path/to/project 替换为真实的目标项目绝对路径。请在其它目录克隆源码。
-Replace /path/to/project with your existing target directory. Clone the source outside that directory.
+```text
+Install all four skills from https://github.com/IT-NuanxinPro/BeyondPrompt at v5.1.0
+using INSTALL.md. Keep existing skills intact and verify discovery in this project.
+```
+
+也可把单个技能的固定版本目录交给内置安装器。该方式由安装器选择个人目录。For a personal installation with the built-in installer, specify the exact skill directory.
+
+```text
+$skill-installer Install https://github.com/IT-NuanxinPro/BeyondPrompt/tree/v5.1.0/skills/deep-interview
+```
+
+## 方式二 · 命令行 / Command line
+
+在目标项目之外执行。安装脚本使用 Python 3.9+ 标准库。将 `/path/to/project` 替换为已有目录。Use Python 3.9+ and replace the example path with the existing target directory. On Windows, use `py -3` for `python3`.
 
 ```bash
-git clone --depth 1 --branch v5.0.0 https://github.com/IT-NuanxinPro/BeyondPrompt.git BeyondPrompt
+git clone --depth 1 --branch v5.1.0 https://github.com/IT-NuanxinPro/BeyondPrompt.git BeyondPrompt
 cd BeyondPrompt
-python3 tools/install.py --project "/path/to/project" --dry-run
-python3 tools/install.py --project "/path/to/project"
+python3 tools/install.py --list
+python3 tools/install.py --project "/path/to/project" --all --dry-run
 ```
 
-For personal Codex scope, choose `python3 tools/install.py --user` instead of project scope. Windows users can use `py -3` in place of `python3`. With the built-in installer, another option is to send the following to Codex. This installs in its skill directory and does not select a specific project.
+**以下命令按需选一条。Choose one option.**
 
-若需要个人安装，选择上面的 `--user` 方式，或单独把下方指令发给 Codex。个人安装和项目安装二选一。
+| 目标 / Goal | 命令 / Command |
+| --- | --- |
+| 仅原需求助手 / Core only | `python3 tools/install.py --project "/path/to/project"` |
+| 仅验收 / Verification only | `python3 tools/install.py --project "/path/to/project" --skill proof-check` |
+| 已装 5.0，补装三项 / Add three to 5.0 | `python3 tools/install.py --project "/path/to/project" --skill deep-interview --skill prompt-enhancer --skill proof-check` |
+| 空项目装全套 / All four | `python3 tools/install.py --project "/path/to/project" --all` |
+| 个人目录 / Personal scope | `python3 tools/install.py --user --skill prompt-enhancer` |
 
-```text
-$skill-installer Install https://github.com/IT-NuanxinPro/BeyondPrompt/tree/v5.0.0/skills/spec-helper
+可重复使用 `--skill`。不要和 `--all` 混用。加 `--client claude`、`--client gemini` 或 `--client copilot` 切换目标目录，Copilot 仅支持项目安装。Repeat --skill for a subset or use --all. Other client paths are documented in the [client gallery](docs/clients.en.md). The Copilot option supports project scope only.
+
+## 方式三 · 离线安装 / Offline ZIP
+
+下载一个对应 ZIP 或 `BeyondPrompt-v5.1.0.zip` 全套包，再下载同一 Release 的 `SHA256SUMS`。校验对应文件后解压到临时目录，把需要的技能子目录逐个放进 `.agents/skills/`，保留已有目录。示例路径为 `.agents/skills/proof-check/SKILL.md`，不要额外嵌套一层 BeyondPrompt。
+
+Download a per-skill ZIP or the full bundle plus SHA256SUMS from the same release. Compare the hash with that file's line, extract in a temporary folder and copy just the desired skill folders under .agents/skills/. Each must contain SKILL.md directly. Use the actual filename below.
+
+```bash
+# macOS
+shasum -a 256 proof-check-v5.1.0.zip
+# Linux
+sha256sum proof-check-v5.1.0.zip
 ```
 
-## Offline · 离线
+Windows PowerShell　`Get-FileHash .\proof-check-v5.1.0.zip -Algorithm SHA256`
 
-下载同一版本的 `spec-helper-v5.0.0.zip` 和 `SHA256SUMS`，放在同一文件夹。macOS 运行 `shasum -a 256 -c SHA256SUMS`，Linux 运行 `sha256sum -c SHA256SUMS`。Windows 可用 `Get-FileHash .\spec-helper-v5.0.0.zip -Algorithm SHA256` 比对。校验后解压到临时目录，只复制一层 `spec-helper` 到目标项目的 `.agents/skills/`。
+## 验证与卸载 / Verify and uninstall
 
-Download the ZIP and SHA256SUMS from the same release, verify the checksum, extract to a temporary location and copy the single spec-helper folder into the project's .agents/skills directory. The final path must be `.agents/skills/spec-helper/SKILL.md`.
+在目标项目打开 Codex，输入 `/skills` 或 `$`。先试已安装的一项，如 `$proof-check 只验收，列出缺失证据`。源码中的 `python3 tools/check_codex.py` 另建临时项目检查四项发现能力，不能代替目标项目的核对。
 
-## Verify and maintain · 验证与维护
+Open the target in Codex and use /skills or type $. Check scope, duplicate names, disabled skills and nested directories if one is missing. The repository discovery test runs in a temporary project. Verify your own project separately.
 
-```text
-$spec-helper 只读说明这个项目的入口和现有测试。不要修改任何文件。
-```
+升级先在技能扫描目录之外备份旧版本。卸载仅移走对应技能目录，保留项目记录。Back up old versions outside scanned paths before upgrading. Remove only the installed skill folder to uninstall. Keep project logs separately.
 
-- 在目标项目打开 Codex，输入 `/skills` 或 `$`。看不到时检查当前工作目录、重复名称、技能是否被禁用以及是否多嵌套了一层目录。项目只读时在可写副本安装。Python 低于 3.9 时可按文本流程工作，脚本不保证可用。
-- 更新时先把旧技能备份到技能扫描范围之外，核对新旧版本差异后再安装。回滚时换回备份。卸载只需移走对应的技能目录，项目日志单独保留。
-- Open the target in Codex, list skills and try the read-only prompt above. Check scope, disabled skills, duplicate names and nested directories if discovery fails. Python 3.9+ is needed for the bundled tools. Back up an existing skill outside scanned folders before upgrading. Restore that copy to roll back. Removing the installed folder leaves project records intact.
-
-[Official Codex skill documentation](https://developers.openai.com/codex/skills/)
+[Codex skill documentation](https://developers.openai.com/codex/skills/)

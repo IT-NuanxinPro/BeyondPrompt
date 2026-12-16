@@ -2,24 +2,30 @@
 
 **简体中文** · [English](README.en.md)　｜　[安装与更新](INSTALL.md) · [Codex 实战](docs/codex.md) · [客户端图鉴](docs/clients.md) · [版本记录](CHANGELOG.md)
 
-**BeyondPrompt 帮你把口语需求变成 Codex 能执行、你能验收的任务。** 第一个 Skill 是[需求助手](skills/spec-helper/SKILL.md)。它会问清关键细节、拆解任务、记录测试证据。需求改了，还能指出哪些结果需要重新验证。
+**BeyondPrompt 帮你把口语需求变成 Codex 能执行、你能验收的任务。** 想一次做完就用需求助手。只想问清需求、改写提示词或检查成果，也可以只装其中一项。
 
-> 你说「帮我导出订单」，它先问「只要当前页的 10 条，还是筛选后的全部 23 条？」确认范围后，验收就有了明确的行数和订单清单。
+**[v5.1.0](https://github.com/IT-NuanxinPro/BeyondPrompt/releases/tag/v5.1.0)**　·　[全套下载](https://github.com/IT-NuanxinPro/BeyondPrompt/releases/download/v5.1.0/BeyondPrompt-v5.1.0.zip)　·　[按需安装](INSTALL.md)　·　无需另配模型 API
 
-**v5.0.0**　·　1 个 Skill　·　2 个项目工具　·　Python 3.9+ 标准库　·　无需另配模型 API
+## 现在该用哪个 Skill？
+
+| 你要做的事 | 独立模块 | 直接试一句 |
+| --- | --- | --- |
+| 从想法做到交付 | [`$spec-helper`](skills/spec-helper/SKILL.md) 需求助手 | 把订单导出做完，解析导出的文件给我验收证据。 |
+| 有想法，说不清 | [`$deep-interview`](skills/deep-interview/SKILL.md) 需求访谈 | 我想做订单导出。你来采访我，一次问一个问题。 |
+| 准备发给另一个 AI | [`$prompt-enhancer`](skills/prompt-enhancer/SKILL.md) 提示词改写 | 把“导出全部筛选结果，保留脱敏”写成独立任务书。 |
+| 已有成果，想核实 | [`$proof-check`](skills/proof-check/SKILL.md) 只读验收 | 检查这 23 条订单有没有漏单和重复，别改文件。 |
+
+四项都能单独使用。在 Codex 里，三个专项模块采用显式调用，输入表中的名称即可。你也可以在同一对话里先访谈，把结论交给改写工具，再明确要求需求助手实施，最后用只读验收复查。换会话时记得带上需求和成果。
 
 ## 复制这段给 Codex
 
-在目标项目里打开允许访问 GitHub 的 Codex。复制下面整段，最后一句会检查是否安装成功。
-
 ```text
-请从 https://github.com/IT-NuanxinPro/BeyondPrompt 安装需求助手。
-按主分支 INSTALL.md 的说明，检查 v5.0.0 标签下的 skills/spec-helper 目录和脚本。
-只在当前项目的 .agents/skills/spec-helper 安装这一项，已存在就停下报告差异。
-检查 SKILL.md 和依赖文件，再确认 Codex 能否发现 spec-helper。不要改业务代码。
+请从 https://github.com/IT-NuanxinPro/BeyondPrompt 安装 v5.1.0。
+按 INSTALL.md 在当前项目补齐四个 Skill，保留已有的同名目录。
+安装后逐项检查 Codex 能否发现它们，不要改业务代码。
 ```
 
-已安装过的用户可直接输入 `$spec-helper`。也可[下载版本包](https://github.com/IT-NuanxinPro/BeyondPrompt/releases/latest)，按[离线安装说明](INSTALL.md)操作。分享仓库首页时，附一句「按 INSTALL.md 安装到当前项目」，避免只贴链接时被当作阅读请求。
+**已经装过 5.0？** 保留原需求助手，按[补装说明](INSTALL.md)只添加三项即可。v5.1.0 是项目版本，核心模块仍为 5.0。安装脚本和两个核心项目工具使用 Python 3.9+ 标准库，三个专项模块可直接复制目录使用。
 
 ## 从当前页改成全部，哪些测试要重跑？
 

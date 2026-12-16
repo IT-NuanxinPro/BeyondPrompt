@@ -6,6 +6,8 @@
 
 四种目录均验证了试装、文件复制和拒绝覆盖。Codex CLI 额外验证了发现技能。其他客户端按官方目录适配，实际调用需在相应环境中验证。一个环境使用一种安装目录，避免加载同名副本。
 
+以下命令默认只装需求助手。全新项目可追加 `--all`，只想验收可追加 `--skill proof-check`。
+
 ## Codex CLI
 
 OpenAI　·　[官方技能说明](https://developers.openai.com/codex/skills/)　·　[官方图片来源](https://github.com/openai/codex)

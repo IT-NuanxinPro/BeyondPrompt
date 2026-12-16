@@ -8,7 +8,8 @@ import tempfile
 import queue
 import threading
 import time
-from install import install
+from catalog import CATALOG
+from install import install_many
 
 def main():
     exe = shutil.which("codex")
@@ -20,7 +21,8 @@ def main():
         home = base / "home"
         for p in [project,home / ".codex"]:
             p.mkdir(parents=True)
-        dest = install(project,"codex")
+        destinations = install_many(project, "codex", CATALOG)
+        expected = {dest.name: dest / "SKILL.md" for dest in destinations}
         opts = dict(os.environ,HOME=str(home),CODEX_HOME=str(home/".codex"))
         for k in ("OPENAI_API_KEY","CODEX_API_KEY"):
             opts.pop(k,None)
@@ -58,10 +60,13 @@ def main():
             result = message("skills/list",{"cwds":[str(project)],"forceReload":True},2)
             for group in result["data"]:
                 for skill in group["skills"]:
-                    if skill["name"]=="spec-helper" and skill.get("enabled",True) and Path(skill["path"]).resolve()==dest/"SKILL.md":
-                        print("PASS  skills/list  spec-helper  .agents/skills/spec-helper/SKILL.md")
-                        return
-            raise SystemExit("No enabled spec-helper from the temporary project")
+                    name = skill["name"]
+                    if (name in expected and skill.get("enabled",True)
+                            and Path(skill["path"]).resolve() == expected[name]):
+                        print(f"PASS  skills/list  {name}  .agents/skills/{name}/SKILL.md")
+                        del expected[name]
+            if expected:
+                raise SystemExit("Skills not discovered: " + ", ".join(expected))
         finally:
             child.terminate()
             try:

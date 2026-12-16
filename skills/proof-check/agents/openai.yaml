@@ -1,0 +1,6 @@
+interface:
+  display_name: "只读验收"
+  short_description: "独立核验成果与原始要求，逐项列出实测证据、失败差异和未验证原因"
+  default_prompt: "请用 $proof-check 只读验收当前成果，列出证据与尚未验证的要求。"
+policy:
+  allow_implicit_invocation: false

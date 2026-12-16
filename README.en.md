@@ -2,25 +2,30 @@
 
 [简体中文](README.md) · **English**　｜　[Install](INSTALL.md) · [Codex guide](docs/codex.en.md) · [Client gallery](docs/clients.en.md) · [Changes](CHANGELOG.md)
 
-**BeyondPrompt gives Codex a way to check whether it built what you meant.** Its first skill, [Spec Helper](skills/spec-helper/SKILL.md), clarifies the request, breaks it into tasks and records what passed. Change the scope and the affected checks reopen.
+**BeyondPrompt gives Codex four independent skills.** Use the core to take a task from idea to tested delivery, or install just the part you need. No separate model API is required.
 
-> “Export orders” might mean the 10 rows on this page or all 23 matching orders. Spec Helper asks which one you need and keeps that answer with the test results.
+**[v5.1.0](https://github.com/IT-NuanxinPro/BeyondPrompt/releases/tag/v5.1.0)** · [All four skills](https://github.com/IT-NuanxinPro/BeyondPrompt/releases/download/v5.1.0/BeyondPrompt-v5.1.0.zip) · [Install a subset](INSTALL.md)
 
-**v5.0.0** · One skill · Two project tools · Python 3.9+ standard library · Uses your existing agent
+## Pick a skill
+
+| When you need… | Skill | Try this |
+| --- | --- | --- |
+| End-to-end work | [`$spec-helper`](skills/spec-helper/SKILL.md) | Clarify the order export, implement it and check the exported file. |
+| A clearer goal | [`$deep-interview`](skills/deep-interview/SKILL.md) | Interview me about order exports. One question at a time. |
+| A prompt for another session | [`$prompt-enhancer`](skills/prompt-enhancer/SKILL.md) | Rewrite “export all filtered orders, preserving masking” as a standalone brief. |
+| Independent verification | [`$proof-check`](skills/proof-check/SKILL.md) | Check these 23 rows for missing and duplicate order IDs. Leave the project untouched. |
+
+Each skill works alone. In Codex the three specialists are explicitly invoked so a general request can still use the core. Within a conversation you can pass the interview brief to the rewriter, then request implementation from the core and finish with an independent audit. In a new session provide the relevant brief or artifact.
 
 ## Paste this into Codex
 
-Open the target project in a Codex environment with GitHub access.
-
 ```text
-Install Spec Helper from https://github.com/IT-NuanxinPro/BeyondPrompt
-Read INSTALL.md on main. Inspect skills/spec-helper and its scripts at tag v5.0.0.
-Install only that folder into this project's .agents/skills/spec-helper.
-If it exists, stop and show differences. Verify the files and check whether Codex discovers
-spec-helper. Leave application code untouched.
+Install BeyondPrompt v5.1.0 from https://github.com/IT-NuanxinPro/BeyondPrompt
+using INSTALL.md. Add all four skills to the current project, keeping existing
+copies untouched. Verify discovery. Do not edit application code.
 ```
 
-Already installed? Type `$spec-helper`. For offline use, get the [release archive](https://github.com/IT-NuanxinPro/BeyondPrompt/releases/latest) and follow [INSTALL.md](INSTALL.md). When sharing a link, include the instruction “install into this project using INSTALL.md” so the agent knows the intended action.
+Already have v5.0.0? Keep your existing spec-helper and install only the three additions. The core skill is unchanged. The project version and core skill version are independent. Python 3.9+ is required for the installer and the two core project tools. The three specialists only need their files.
 
 ## What happens when scope changes?
 

@@ -6,6 +6,8 @@ A model generates responses. A client discovers skills and controls what files a
 
 We verified file layout, dry runs and overwrite protection for all four destinations. Only Codex CLI discovery was tested. The other clients follow their documented paths and require a local check. Pick one path per environment to avoid duplicate skill names.
 
+The commands below install the core. Add `--all` for a new project or `--skill proof-check` for just the verifier.
+
 ## Codex CLI
 
 OpenAI　·　[Skill guide](https://developers.openai.com/codex/skills/)　·　[Image source](https://github.com/openai/codex)

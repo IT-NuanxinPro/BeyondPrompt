@@ -2,6 +2,12 @@
 
 [简体中文](README.md) · [English](README.en.md)
 
+## [v5.1.0](release/v5.1.0.md)
+
+- 新增独立的需求访谈、提示词改写和只读验收。保留原需求助手与项目记录格式。
+- 支持按名称、选择多项或安装全部。四个单独 ZIP 与全套包共用校验清单。
+- Three standalone specialists join the unchanged core. Select skills by name or install the bundle. The installer checks conflicts before copying.
+
 ## 项目更名 · Project rename
 
 - 项目更名为 **BeyondPrompt**。安装链接已更新，`$spec-helper`、现有项目记录和 v5.0.0 安装包保持不变。
