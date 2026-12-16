@@ -8,8 +8,8 @@ import tempfile
 import queue
 import threading
 import time
-from catalog import CATALOG
-from install import install_many
+from catalog import CORE
+from install import install
 
 def main():
     exe = shutil.which("codex")
@@ -21,8 +21,7 @@ def main():
         home = base / "home"
         for p in [project,home / ".codex"]:
             p.mkdir(parents=True)
-        destinations = install_many(project, "codex", CATALOG)
-        expected = {dest.name: dest / "SKILL.md" for dest in destinations}
+        expected = install(project, "codex") / "SKILL.md"
         opts = dict(os.environ,HOME=str(home),CODEX_HOME=str(home/".codex"))
         for k in ("OPENAI_API_KEY","CODEX_API_KEY"):
             opts.pop(k,None)
@@ -58,15 +57,11 @@ def main():
             message("initialize",{"clientInfo":{"name":"spec_helper_check","version":"1.0"}},1)
             message("initialized")
             result = message("skills/list",{"cwds":[str(project)],"forceReload":True},2)
-            for group in result["data"]:
-                for skill in group["skills"]:
-                    name = skill["name"]
-                    if (name in expected and skill.get("enabled",True)
-                            and Path(skill["path"]).resolve() == expected[name]):
-                        print(f"PASS  skills/list  {name}  .agents/skills/{name}/SKILL.md")
-                        del expected[name]
-            if expected:
-                raise SystemExit("Skills not discovered: " + ", ".join(expected))
+            paths = [Path(s["path"]).resolve() for g in result["data"] for s in g["skills"]
+                     if s["name"] == CORE and s.get("enabled", True)]
+            if paths != [expected]:
+                raise SystemExit(f"Expected one enabled {CORE} at {expected}, got {paths}")
+            print(f"PASS  skills/list  {CORE}  .agents/skills/{CORE}/SKILL.md")
         finally:
             child.terminate()
             try:

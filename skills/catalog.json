@@ -2,18 +2,14 @@
   "spec-helper": {
     "zh": "需求助手",
     "en": "Spec Helper",
-    "extra": ["references/playbook.md", "references/tracking.md", "scripts/inspect_project.py", "scripts/track.py"]
-  },
-  "deep-interview": {
-    "zh": "需求访谈",
-    "en": "Deep Interview"
-  },
-  "prompt-enhancer": {
-    "zh": "提示词改写",
-    "en": "Prompt Enhancer"
-  },
-  "proof-check": {
-    "zh": "只读验收",
-    "en": "Proof Check"
+    "extra": [
+      "references/interview.md",
+      "references/rewrite.md",
+      "references/verification.md",
+      "references/playbook.md",
+      "references/tracking.md",
+      "scripts/inspect_project.py",
+      "scripts/track.py"
+    ]
   }
 }

@@ -40,7 +40,7 @@ def fresh():
 def active(s, t):
     return s["requirements"][t["req"]]["active"]
 
-def invalidate(s, ids, reason):
+def invalidate(s, ids, reason, *, keep_failures=False):
     tasks, reqs = s["tasks"], s["requirements"]
     affected = set(ids)
     while True:
@@ -50,9 +50,11 @@ def invalidate(s, ids, reason):
         affected |= more
     for k in affected:
         t = tasks[k]
-        if t["status"] != "todo":
+        if t["status"] not in ("todo", "blocked"):
             t.update(status="review", note=reason)
-        reqs[t["req"]].update(result="open", evidence=reason)
+        req = reqs[t["req"]]
+        if not (keep_failures and req["result"] == "fail"):
+            req.update(result="open", evidence=reason)
 
 def apply(s, e):
     require(isinstance(e, dict), "每项事件须为对象")
@@ -91,7 +93,9 @@ def apply(s, e):
     elif op == "revise":
         require(k in t and active(s,t[k]), "任务无效")
         invalidate(s,[k],f"{k} 内容调整，须复验")
-        t[k].update(text=e["text"],note=e["why"])
+        t[k]["text"] = e["text"]
+        if t[k]["status"] != "blocked":
+            t[k]["note"] = e["why"]
     elif op == "work":
         status = e["status"]
         require(k in t and active(s,t[k]) and status in WORK, "任务或状态无效")
@@ -107,7 +111,7 @@ def apply(s, e):
         if result == "pass":
             require(work and all(t[i]["status"] == "done" for i in work), "任务尚未全部实施")
         elif result == "fail":
-            invalidate(s, work, f"{k} 验收未通过")
+            invalidate(s, work, f"{k} 验收未通过", keep_failures=True)
         r[k].update(result=result, evidence=e["evidence"])
     elif op == "next":
         s["next"] = e["text"]

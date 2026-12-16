@@ -1,6 +1,0 @@
-interface:
-  display_name: "提示词改写"
-  short_description: "把零散描述改写成可直接复制的任务提示词，保留原有约束和验收条件"
-  default_prompt: "请用 $prompt-enhancer 把我的原话改成执行提示词，先不执行。"
-policy:
-  allow_implicit_invocation: false

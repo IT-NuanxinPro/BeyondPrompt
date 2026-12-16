@@ -49,9 +49,30 @@ with TemporaryDirectory() as folder:
     test(rejected(dict(op="task",id="T4",req="R4",text="试",deps=[])),"orphan task")
     test(rejected(dict(op="task",id="T4",req="R3",text="试",deps=["T4"])),"self dependency")
     test(submit(work(1,"blocked"))["blocked"]==["T1"],"blocked")
+    change=dict(op="change",id="R1",text="导出所有",accept="全量",why="需求改了")
+    blocked=dict(work(2,"blocked"),note="缺脱敏权限")
+    x=submit(work(1),blocked,dict(change,text="导出当前页",accept="10行"),work(1))
+    test(x["blocked"]==["T2"] and "T2" not in x["ready"] and
+         load(p)[0]["tasks"]["T2"]["note"]==blocked["note"],"upstream changes preserve blocker")
+    submit(dict(op="revise",id="T2",text="核对脱敏列",why="调整任务描述"))
+    test(load(p)[0]["tasks"]["T2"]["note"]==blocked["note"],"revision keeps the blocker reason")
+    test(submit(work(2,"doing"))["blocked"]==[],"explicit unblock")
+
+    f1=dict(check(1,"fail"),evidence="缺一条订单")
+    f2=dict(check(2,"fail"),evidence="手机号未脱敏")
+    for first,second,reset in [(f1,f2,change),(f2,f1,work(1))]:
+        log=d/(first["id"]+".jsonl")
+        update(log,0,events+[work(1),work(2),first,second])
+        state=load(log)[0]
+        reqs=state["requirements"]
+        test(all(reqs[f["id"]]["result"]=="fail" and reqs[f["id"]]["evidence"]==f["evidence"]
+                 for f in (f1,f2)),"both failures retained after "+first["id"]+" first")
+        reqs=update(log,state["rev"],[reset])["requirements"]
+        test(reqs["R1"]["result"]==reqs["R2"]["result"]=="open","reopen after "+reset["op"])
+
     test(submit(work(1),check(1),work(2),check(2),work(3),check(3))["complete"],"complete")
     test(rejected(dict(check(1),evidence="  ")),"blank proof")
-    x=submit(dict(op="change",id="R1",text="导出所有",accept="全量",why="需求改了"))
+    x=submit(change)
     test(x["accepted"]==0 and x["ready"]==["T1"],"transitive invalidation")
     test(submit(dict(op="revise",id="T1",text="跨页",why="新范围"),work(1),check(1))["ready"]==["T2"],"revised task")
     test(submit(work(2),check(2),work(3),check(3),check(2,"fail"))["accepted"]==1,"failure propagation")

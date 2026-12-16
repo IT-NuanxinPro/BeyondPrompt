@@ -1,65 +1,67 @@
-# <img src="docs/media/beyondprompt.svg" width="38" height="38" alt=""> BeyondPrompt · From Intent to Verified Delivery
+# <img src="docs/media/beyondprompt.svg" width="34" height="34" alt=""> BeyondPrompt
 
-[简体中文](README.md) · **English**　｜　[Install](INSTALL.md) · [Codex guide](docs/codex.en.md) · [Client gallery](docs/clients.en.md) · [Changes](CHANGELOG.md)
+[简体中文](README.md) · [Install or upgrade](INSTALL.md#install-spec-helper) · [Examples](docs/codex.en.md) · [Other clients](docs/clients.en.md) · [MIT](LICENSE)
 
-**BeyondPrompt gives Codex four independent skills.** Use the core to take a task from idea to tested delivery, or install just the part you need. No separate model API is required.
+**Help Codex clarify what to build and check what it delivers.** When you track scope changes with `$spec-helper`, it flags affected tasks for review.
 
-**[v5.1.0](https://github.com/IT-NuanxinPro/BeyondPrompt/releases/tag/v5.1.0)** · [All four skills](https://github.com/IT-NuanxinPro/BeyondPrompt/releases/download/v5.1.0/BeyondPrompt-v5.1.0.zip) · [Install a subset](INSTALL.md)
+## What do you need today?
 
-## Pick a skill
+Start with `$spec-helper` and tell Codex where to stop.
 
-| When you need… | Skill | Try this |
+| Your goal | How to use it | Try this |
 | --- | --- | --- |
-| End-to-end work | [`$spec-helper`](skills/spec-helper/SKILL.md) | Clarify the order export, implement it and check the exported file. |
-| A clearer goal | [`$deep-interview`](skills/deep-interview/SKILL.md) | Interview me about order exports. One question at a time. |
-| A prompt for another session | [`$prompt-enhancer`](skills/prompt-enhancer/SKILL.md) | Rewrite “export all filtered orders, preserving masking” as a standalone brief. |
-| Independent verification | [`$proof-check`](skills/proof-check/SKILL.md) | Check these 23 rows for missing and duplicate order IDs. Leave the project untouched. |
+| Deliver a feature | [End-to-end work](skills/spec-helper/SKILL.md) | Build the order export, parse the file and show what passed. |
+| Clarify an idea | [Interview](skills/spec-helper/references/interview.md) | I need an order export. Interview me one question at a time. |
+| Hand off to another AI | [Prompt writing](skills/spec-helper/references/rewrite.md) | Turn “export all filtered orders and preserve masking” into a standalone prompt. |
+| Verify existing work | [Read-only check](skills/spec-helper/references/verification.md) | Check these 23 orders for missing or duplicate IDs. Leave files untouched. |
 
-Each skill works alone. In Codex the three specialists are explicitly invoked so a general request can still use the core. Within a conversation you can pass the interview brief to the rewriter, then request implementation from the core and finish with an independent audit. In a new session provide the relevant brief or artifact.
+## Install in Codex
 
-## Paste this into Codex
+Send both lines to Codex to install the skill for your user account.
 
 ```text
-Install BeyondPrompt v5.1.0 from https://github.com/IT-NuanxinPro/BeyondPrompt
-using INSTALL.md. Add all four skills to the current project, keeping existing
-copies untouched. Verify discovery. Do not edit application code.
+$skill-installer Install this skill
+https://github.com/IT-NuanxinPro/BeyondPrompt/tree/v6.0.0/skills/spec-helper
 ```
 
-Already have v5.0.0? Keep your existing spec-helper and install only the three additions. The core skill is unchanged. The project version and core skill version are independent. Python 3.9+ is required for the installer and the two core project tools. The three specialists only need their files.
+### Try a read-only check
 
-## What happens when scope changes?
+```text
+$spec-helper Verify only. Leave files untouched. Each order must appear exactly once.
+Source IDs are A07, A09, A11. Exported IDs are A07, A11, A11.
+```
 
-An export initially covers the current page, 10 of 23 filtered orders. The user later asks for all matching orders. A test of page two can no longer establish completeness.
+**This export should fail.** Both lists have three rows, but A09 is missing and A11 appears twice.
 
-![A scope change invalidates the earlier acceptance and reopens the task](docs/media/change-en.svg)
+## Which checks need to run again?
 
-The diagram reflects [a runnable fixture](tools/demo.py). Run `python3 tools/demo.py` from this checkout to replay the events in a temporary folder. No database is needed.
+![Changing the export from 10 rows on one page to all 23 results reopens the check and flags its task for review](docs/media/change-en.svg)
+
+The previous test covered 10 orders on page 2. The new export needs a check against all 23 IDs. Recording the change reopens the check and flags affected work, including dependent tasks.
+
+Run `python3 tools/demo.py` from the repository root to reproduce this change. The [demo](tools/demo.py) uses sample orders and runs without Codex.
 
 ## Five ways to start
 
-| Intent | Prompt |
+| Goal | Send to Codex |
 | --- | --- |
-| Clarify | `$spec-helper I need an order export. Interview me one question at a time.` |
-| Explore | `$spec-helper Trace filtering, pagination and access checks. Cite file paths. Read only.` |
-| Specify | `$spec-helper Draft a standalone implementation brief and acceptance cases. No code changes.` |
-| Deliver | `$spec-helper Implement the agreed scope. Check actual files for missing rows, empty data, permissions and masking.` |
-| Resume | `$spec-helper Read the project log. Verify only. What changed and what must be tested again?` |
+| Clarify | `$spec-helper I want an export button on the orders page. Ask one question at a time.` |
+| Explore | `$spec-helper Trace order queries, access checks, pagination and tests. Cite paths. Read only.` |
+| Specify | `$spec-helper Draft a brief with acceptance criteria and edge cases. No code changes.` |
+| Deliver | `$spec-helper Implement the agreed export. Check the file for pagination, empty results, permissions and masking.` |
+| Resume | `$spec-helper Read our previous project notes. Verify only. What changed and which evidence is stale?` |
 
-An idea alone defaults to drafting. Ask explicitly for implementation. Verification-only requests leave code and project logs untouched. Your client controls model selection, tool access and network permissions.
+An idea starts a draft. Ask explicitly for implementation. Verification alone leaves project files and logs unchanged.
 
-## What ships
+## Capabilities and files
 
-- [Workflow](skills/spec-helper/SKILL.md) for interviews, alternatives and execution boundaries.
-- [Read-only discovery](skills/spec-helper/scripts/inspect_project.py) for candidate entry points. The agent verifies findings in source.
-- [Verification guide](skills/spec-helper/references/playbook.md) for reproductions, evidence and remaining uncertainty.
-- [Project log](skills/spec-helper/references/tracking.md) for requirements, tasks, checks, decisions and lessons.
+| Capability | What you get |
+| --- | --- |
+| Interviews and design reviews | A [brief](skills/spec-helper/references/playbook.md) separating goals, assumptions, constraints and open questions |
+| Project analysis | [Read-only discovery](skills/spec-helper/scripts/inspect_project.py) followed by source checks, with paths and call sites |
+| Implementation and verification | [Observed results](skills/spec-helper/references/verification.md), evidence and unverified items. Authorized fixes include regression checks |
+| Session handoff | A Markdown [project report](skills/spec-helper/references/tracking.md) covering requirements, progress, checks, history and lessons |
 
-Project history requires access to the original `.spec-helper/*.jsonl` file. Exclude it from public commits and review before sharing. The tracker checks structure and transitions. The person or agent doing the work must verify the evidence. The skill follows your conversation language. The bundled tracker currently renders Chinese headings. Ask for an English summary if needed.
+Small experiments skip logs by default. The built-in tracker stores records in `.spec-helper/*.jsonl` in your project. Keep the original files for future sessions and exclude private logs from public commits.
 
-## Clients and roadmap
-
-See the [illustrated client guide](docs/clients.en.md) for Codex, Claude Code, Gemini CLI and GitHub Copilot. Planned work includes additional client runs, regression examples and English report output. [Report a reproducible issue](https://github.com/IT-NuanxinPro/BeyondPrompt/issues) without secrets or proprietary code. See [release instructions](docs/releasing.md).
-
-Maintained independently by IT-NuanxinPro. No affiliation with the client vendors.
-
-[MIT License](LICENSE) · Linked third-party media and trademarks belong to their respective owners.
+[Changelog](CHANGELOG.md) · [Report an issue](https://github.com/IT-NuanxinPro/BeyondPrompt/issues) · [Maintainer guide](docs/releasing.md)

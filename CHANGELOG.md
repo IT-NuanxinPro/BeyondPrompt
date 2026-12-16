@@ -2,6 +2,13 @@
 
 [简体中文](README.md) · [English](README.en.md)
 
+## [v6.0.0](release/v6.0.0.md)
+
+- 统一为 `$spec-helper`，访谈、改写和只读验收按需加载。新增最小试跑与优化对照。已授权修复时，复现失败、补工程约束并复测。
+- 修复阻塞原因丢失、验收失败证据相互覆盖、Python 3.9 安装帮助报错及 macOS 路径测试误报。
+- One skill now covers interviews, rewriting, verification, prototypes and measured optimization. Authorized repairs include a reproduction, a safeguard and a rerun.
+- Fixed lost blockers and overwritten failure evidence, Python 3.9 installer help and macOS path checks.
+
 ## [v5.1.0](release/v5.1.0.md)
 
 - 新增独立的需求访谈、提示词改写和只读验收。保留原需求助手与项目记录格式。

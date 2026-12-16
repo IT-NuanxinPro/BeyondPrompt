@@ -1,69 +1,43 @@
-# BeyondPrompt · From the first prompt to verified delivery
+# Using spec-helper in Codex
 
-[Home](../README.en.md) · [简体中文](codex.md) · [Install Spec Helper](../INSTALL.md)
+[Home](../README.en.md) · [简体中文](codex.md) · [Install](../INSTALL.md)
 
-## 1. Start Codex
+Tell `$spec-helper` what you need and where to stop. You can use each example independently.
 
-Follow the [CLI setup guide](https://developers.openai.com/codex/cli/) for your platform. In an IDE, open the project root and use the Codex panel. For terminal use, run the following after installation and sign in when prompted.
-
-```bash
-codex --version
-cd "/path/to/project"
-codex
-```
-
-In Codex, try `/model` for available model and reasoning settings, then `/skills` or `$` to locate a skill. Type the following prompts in Codex, outside your system shell. See the [CLI guide](https://developers.openai.com/codex/cli/features/).
-
-## 2. Build in three turns
-
-**Explore.** Anchor decisions in real project files.
+## Start with an idea
 
 ```text
-$spec-helper I want an order export. Read only. Locate the list entry point, filters,
-pagination, field masking and tests. Cite the paths, then ask the two questions
-most likely to change the implementation. If the module is absent, tell me.
+$spec-helper I want to export orders. Interview me one question at a time.
 ```
 
-**Implement.** Use this only in a suitable project.
+A useful first decision is whether to export selected rows, the current page or every filtered result. Each needs different queries and tests.
 
 ```text
-$spec-helper Implement the export for all filtered, authorized orders. Preserve sorting,
-visible data columns and masking. Skip UI controls. Break down the work first.
-Use 23 records with page size 10, export from page 2 and parse the CSV to check all 23
-IDs occur exactly once. Cover empty results, denied access, commas and newlines.
-Save a brief, decisions and evidence. Do not deploy.
+$spec-helper Turn the agreed scope into a standalone prompt for a developer.
+Preserve filtering, sorting and masking. List open questions. Return only the prompt.
 ```
 
-**Verify.** Use `/review` for a code review and inspect the actual artifact separately.
+## Build in an existing project
+
+Adapt the data to your project. This prompt authorizes edits.
 
 ```text
-$spec-helper Verify only. Compare the final file with the original requirements.
-Show observed results, evidence and untested cases. Leave the project unchanged.
+$spec-helper Implement order export. Preserve filters, sort order, permissions and masking.
+Track the requirement and results. Use 23 matching orders with 10 per page.
+Export from page 2. Parse the CSV and check that every order ID appears exactly once.
 ```
 
-## 3. Select effort based on the task
-
-For navigation, ask for entry points and symbols. For a cross-module refactor, provide compatibility constraints, dependencies and regression cases. For intermittent failures, share a minimal reproduction and redacted timeline. For performance work, fix data, load and environment, then compare measurements and error rates. Use a faster option for routine lookups and raise reasoning effort for complex tradeoffs if your client supports it.
-
-When comparing models, use separate sessions starting from the same version, with identical fixtures, instructions and tool permissions. Record elapsed time and passed cases. Avoid claiming a speedup without comparable baselines.
-
-## 4. Resume and revise
+## Revisit a scope change
 
 ```text
-$spec-helper Read the prior export log and verify the working tree. Change scope to
-selected rows. Update requirements and tasks only. List stale checks and edge cases.
+$spec-helper Read the previous export notes. We now want selected rows only.
+Which checks need a rerun? Leave code and logs untouched.
 ```
 
-```text
-$spec-helper Review what caused the rework. Add a regression check for the missed
-invariant within the approved scope. Log the cause, preventive action and result.
-```
+A new session needs the original records. The [built-in tracker](../skills/spec-helper/references/tracking.md) stores logs in the project's `.spec-helper/` directory. Keep private logs out of public commits. The tracker flags recorded dependencies for review. Rerun the affected checks to establish the new result.
 
-From the target root, replace orders with the actual topic name.
+## Prototype, optimize or fix a bug
 
-```bash
-python3 .agents/skills/spec-helper/scripts/track.py .spec-helper/orders.jsonl status
-python3 .agents/skills/spec-helper/scripts/track.py .spec-helper/orders.jsonl report --part qa
-```
-
-After changes to the branch, implementation or fixture, verify old evidence again.
+- **Prototype**　`$spec-helper Parse three sample CSV rows with commas and line breaks. Stay offline.`
+- **Optimize**　`$spec-helper Aim for 10× faster deduplication. Measure before and after on identical data and check output order.`
+- **Fix**　`$spec-helper Reproduce the missing order, add a regression test, fix the bug and show both test runs.`
