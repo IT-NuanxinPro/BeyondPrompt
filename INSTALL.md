@@ -1,6 +1,10 @@
-# 安装、验证、更新 · Installation
+# BeyondPrompt · 安装、验证、更新 / Installation
 
 [中文首页](README.md) · [English home](README.en.md)
+
+**仓库已更名，技能名仍是 `spec-helper`。已安装用户无需重装。** 版本标签里的旧文档可能仍使用原仓库名，请以本页为准。
+
+The repository is now BeyondPrompt. The skill ID remains `spec-helper`. Existing installations need no changes. Use this page for current links if a pinned snapshot shows the former repository name.
 
 ## 给 Codex 的安装说明
 
@@ -17,8 +21,8 @@
 Replace /path/to/project with your existing target directory. Clone the source outside that directory.
 
 ```bash
-git clone --depth 1 --branch v5.0.0 https://github.com/IT-NuanxinPro/codex-skills.git
-cd codex-skills
+git clone --depth 1 --branch v5.0.0 https://github.com/IT-NuanxinPro/BeyondPrompt.git BeyondPrompt
+cd BeyondPrompt
 python3 tools/install.py --project "/path/to/project" --dry-run
 python3 tools/install.py --project "/path/to/project"
 ```
@@ -28,7 +32,7 @@ For personal Codex scope, choose `python3 tools/install.py --user` instead of pr
 若需要个人安装，选择上面的 `--user` 方式，或单独把下方指令发给 Codex。个人安装和项目安装二选一。
 
 ```text
-$skill-installer Install https://github.com/IT-NuanxinPro/codex-skills/tree/v5.0.0/skills/spec-helper
+$skill-installer Install https://github.com/IT-NuanxinPro/BeyondPrompt/tree/v5.0.0/skills/spec-helper
 ```
 
 ## Offline · 离线

@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430">
 <rect width="1200" height="430" fill="#0c1825" rx="24"/>
 <g font-family="Arial, 'Noto Sans CJK SC', 'PingFang SC', sans-serif" fill="#f4f7ff">
-<g font-family="monospace" font-size="18" letter-spacing="2"><text x="54" y="56" fill="#5aedc9">SPEC-HELPER / 05</text><text x="1146" y="56" text-anchor="end" fill="#abbdcf">DEMO · tools/demo.py</text></g>
+<g font-family="monospace" font-size="18" letter-spacing="2"><text x="54" y="56" fill="#5aedc9">BEYONDPROMPT  /  SPEC-HELPER</text><text x="1146" y="56" text-anchor="end" fill="#abbdcf">DEMO · tools/demo.py</text></g>
 <text x="54" y="120" font-size="38" font-weight="bold">导出范围变了，原来的验收还算数吗？</text>
 <path d="M578 270 h42 m-14 -14 l14 14 -14 14" fill="none" stroke="#80aacb" stroke-width="3"/>
 <g transform="translate(54 160)">

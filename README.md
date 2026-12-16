@@ -1,8 +1,10 @@
-# Codex Skills · 需求助手
+# <img src="docs/media/beyondprompt.svg" width="38" height="38" alt=""> BeyondPrompt · 从一句话到可验收的交付
 
 **简体中文** · [English](README.en.md)　｜　[安装与更新](INSTALL.md) · [Codex 实战](docs/codex.md) · [客户端图鉴](docs/clients.md) · [版本记录](CHANGELOG.md)
 
-把一句「帮我做个导出」变成可以检查的交付任务。**`spec-helper`** 会读项目、找出影响实现的歧义、拆任务，并把验收证据和变更原因留在项目里。下次打开同一个项目，能查到哪一步做过、哪一步还要重测。
+**BeyondPrompt 帮你把口语需求变成 Codex 能执行、你能验收的任务。** 第一个 Skill 是[需求助手](skills/spec-helper/SKILL.md)。它会问清关键细节、拆解任务、记录测试证据。需求改了，还能指出哪些结果需要重新验证。
+
+> 你说「帮我导出订单」，它先问「只要当前页的 10 条，还是筛选后的全部 23 条？」确认范围后，验收就有了明确的行数和订单清单。
 
 **v5.0.0**　·　1 个 Skill　·　2 个项目工具　·　Python 3.9+ 标准库　·　无需另配模型 API
 
@@ -11,17 +13,17 @@
 在目标项目里打开允许访问 GitHub 的 Codex。复制下面整段，最后一句会检查是否安装成功。
 
 ```text
-请从 https://github.com/IT-NuanxinPro/codex-skills 安装需求助手。
-读取 v5.0.0 的 INSTALL.md，先检查 skills/spec-helper 目录和脚本。
+请从 https://github.com/IT-NuanxinPro/BeyondPrompt 安装需求助手。
+按主分支 INSTALL.md 的说明，检查 v5.0.0 标签下的 skills/spec-helper 目录和脚本。
 只在当前项目的 .agents/skills/spec-helper 安装这一项，已存在就停下报告差异。
 检查 SKILL.md 和依赖文件，再确认 Codex 能否发现 spec-helper。不要改业务代码。
 ```
 
-已安装过的用户可直接输入 `$spec-helper`。也可[下载版本包](https://github.com/IT-NuanxinPro/codex-skills/releases/latest)，按[离线安装说明](INSTALL.md)操作。分享仓库首页时，附一句「按 INSTALL.md 安装到当前项目」，避免只贴链接时被当作阅读请求。
+已安装过的用户可直接输入 `$spec-helper`。也可[下载版本包](https://github.com/IT-NuanxinPro/BeyondPrompt/releases/latest)，按[离线安装说明](INSTALL.md)操作。分享仓库首页时，附一句「按 INSTALL.md 安装到当前项目」，避免只贴链接时被当作阅读请求。
 
-## 用一次真实变更理解它
+## 从当前页改成全部，哪些测试要重跑？
 
-假设有 23 条筛选结果，每页 10 条。同事先说「导出当前页」，验收通过后又说「我其实想要全部」。此时旧测试只证明第 2 页能导出 10 条，不能证明 23 条都能取到。
+第 2 页的 10 条订单已经通过验收。现在需求改为「全部 23 条」，助手会将原来的通过状态改为「未验证」，并把相关任务列为「待复查」。复测时还要核对订单编号，防止跨页重复或漏单。
 
 ![需求修订后通过状态失效，关联任务变为待复查](docs/media/change-zh.svg)
 
@@ -56,7 +58,7 @@
 
 ## 迭代与反馈
 
-下一步优先收集不同客户端的实际调用结果、扩展回归示例和英文报告支持。欢迎[提交复现步骤](https://github.com/IT-NuanxinPro/codex-skills/issues)，请移除密钥、客户数据和未公开代码。维护者见[发布流程](docs/releasing.md)。
+下一步优先收集不同客户端的实际调用结果、扩展回归示例和英文报告支持。欢迎[提交复现步骤](https://github.com/IT-NuanxinPro/BeyondPrompt/issues)，请移除密钥、客户数据和未公开代码。维护者见[发布流程](docs/releasing.md)。
 
 本项目由 IT-NuanxinPro 维护，与各客户端厂商无隶属关系。
 

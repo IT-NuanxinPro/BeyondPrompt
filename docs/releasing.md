@@ -1,8 +1,8 @@
-# 维护和发布 · Maintaining releases
+# BeyondPrompt · 维护和发布 · Maintaining releases
 
 [中文首页](../README.md) · [English](../README.en.md)
 
-**网页发布**　先更新 VERSION 和版本说明，合并到 main。打开 [Publish release](https://github.com/IT-NuanxinPro/codex-skills/actions/workflows/release.yml)，选择 Run workflow，分支选 main，填入含 v 前缀的新版本号。工作流会检查版本、测试并创建标签和发行包。网页和命令行方式二选一，已有标签请勿重复创建。
+**网页发布**　先更新 VERSION 和版本说明，合并到 main。打开 [Publish release](https://github.com/IT-NuanxinPro/BeyondPrompt/actions/workflows/release.yml)，选择 Run workflow，分支选 main，填入含 v 前缀的新版本号。工作流会检查版本、测试并创建标签和发行包。网页和命令行方式二选一，已有标签请勿重复创建。
 
 **Web release**　After merging the version and notes into main, choose Run workflow in Publish release, select main and enter a fresh tag such as v5.0.0. Use this path or push a tag below, never both.
 
@@ -22,7 +22,7 @@ python3 tools/check_codex.py
 
 ```bash
 tag="v$(cat VERSION)"
-git tag -a "$tag" -m "Codex Skills $tag"
+git tag -a "$tag" -m "BeyondPrompt $tag"
 git push origin "refs/tags/$tag"
 ```
 
@@ -31,7 +31,7 @@ If Actions is unavailable and the tag already exists on GitHub, check for an exi
 ```bash
 tag="v$(cat VERSION)"
 gh release create "$tag" "dist/spec-helper-$tag.zip" dist/SHA256SUMS \
-  --verify-tag --repo IT-NuanxinPro/codex-skills --title "Codex Skills $tag · spec-helper" \
+  --verify-tag --repo IT-NuanxinPro/BeyondPrompt --title "BeyondPrompt $tag · spec-helper" \
   --notes-file "release/$tag.md"
 ```
 

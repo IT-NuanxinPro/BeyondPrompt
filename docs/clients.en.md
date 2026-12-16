@@ -1,4 +1,4 @@
-# Client gallery
+# BeyondPrompt · Client gallery
 
 [Home](../README.en.md) · [简体中文](clients.md)
 

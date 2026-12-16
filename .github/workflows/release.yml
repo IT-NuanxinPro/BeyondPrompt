@@ -43,5 +43,5 @@ jobs:
             gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$TAG" -f sha="$GITHUB_SHA"
           fi
           gh release create "$TAG" "dist/spec-helper-$TAG.zip" dist/SHA256SUMS \
-            --verify-tag --repo "$GITHUB_REPOSITORY" --title "Codex Skills $TAG · 需求助手" \
+            --verify-tag --repo "$GITHUB_REPOSITORY" --title "BeyondPrompt $TAG · 需求助手" \
             --notes-file "release/$TAG.md"

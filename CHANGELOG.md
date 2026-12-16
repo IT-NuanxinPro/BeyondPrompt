@@ -2,6 +2,11 @@
 
 [简体中文](README.md) · [English](README.en.md)
 
+## 项目更名 · Project rename
+
+- 项目更名为 **BeyondPrompt**。安装链接已更新，`$spec-helper`、现有项目记录和 v5.0.0 安装包保持不变。
+- The project is now **BeyondPrompt**. Install links have changed. The skill ID, project logs and v5.0.0 archive remain unchanged.
+
 ## v5.0.0
 
 [版本说明 / Release notes](release/v5.0.0.md)

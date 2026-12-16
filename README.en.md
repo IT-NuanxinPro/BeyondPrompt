@@ -1,8 +1,10 @@
-# Codex Skills · Spec Helper
+# <img src="docs/media/beyondprompt.svg" width="38" height="38" alt=""> BeyondPrompt · From Intent to Verified Delivery
 
 [简体中文](README.md) · **English**　｜　[Install](INSTALL.md) · [Codex guide](docs/codex.en.md) · [Client gallery](docs/clients.en.md) · [Changes](CHANGELOG.md)
 
-Turn “add an export button” into a task with observable acceptance criteria. **`spec-helper`** examines the project, asks about consequential gaps, tracks changing requirements and keeps the evidence close to the work.
+**BeyondPrompt gives Codex a way to check whether it built what you meant.** Its first skill, [Spec Helper](skills/spec-helper/SKILL.md), clarifies the request, breaks it into tasks and records what passed. Change the scope and the affected checks reopen.
+
+> “Export orders” might mean the 10 rows on this page or all 23 matching orders. Spec Helper asks which one you need and keeps that answer with the test results.
 
 **v5.0.0** · One skill · Two project tools · Python 3.9+ standard library · Uses your existing agent
 
@@ -11,14 +13,14 @@ Turn “add an export button” into a task with observable acceptance criteria.
 Open the target project in a Codex environment with GitHub access.
 
 ```text
-Install Spec Helper from https://github.com/IT-NuanxinPro/codex-skills.
-Read INSTALL.md at tag v5.0.0 and inspect skills/spec-helper including its scripts.
+Install Spec Helper from https://github.com/IT-NuanxinPro/BeyondPrompt
+Read INSTALL.md on main. Inspect skills/spec-helper and its scripts at tag v5.0.0.
 Install only that folder into this project's .agents/skills/spec-helper.
 If it exists, stop and show differences. Verify the files and check whether Codex discovers
 spec-helper. Leave application code untouched.
 ```
 
-Already installed? Type `$spec-helper`. For offline use, get the [release archive](https://github.com/IT-NuanxinPro/codex-skills/releases/latest) and follow [INSTALL.md](INSTALL.md). When sharing a link, include the instruction “install into this project using INSTALL.md” so the agent knows the intended action.
+Already installed? Type `$spec-helper`. For offline use, get the [release archive](https://github.com/IT-NuanxinPro/BeyondPrompt/releases/latest) and follow [INSTALL.md](INSTALL.md). When sharing a link, include the instruction “install into this project using INSTALL.md” so the agent knows the intended action.
 
 ## What happens when scope changes?
 
@@ -51,7 +53,7 @@ Project history requires access to the original `.spec-helper/*.jsonl` file. Exc
 
 ## Clients and roadmap
 
-See the [illustrated client guide](docs/clients.en.md) for Codex, Claude Code, Gemini CLI and GitHub Copilot. Planned work includes additional client runs, regression examples and English report output. [Report a reproducible issue](https://github.com/IT-NuanxinPro/codex-skills/issues) without secrets or proprietary code. See [release instructions](docs/releasing.md).
+See the [illustrated client guide](docs/clients.en.md) for Codex, Claude Code, Gemini CLI and GitHub Copilot. Planned work includes additional client runs, regression examples and English report output. [Report a reproducible issue](https://github.com/IT-NuanxinPro/BeyondPrompt/issues) without secrets or proprietary code. See [release instructions](docs/releasing.md).
 
 Maintained independently by IT-NuanxinPro. No affiliation with the client vendors.
 

@@ -1,4 +1,4 @@
-# 主流模型与编程客户端图鉴
+# BeyondPrompt · 主流模型与编程客户端图鉴
 
 [中文首页](../README.md) · [English](clients.en.md)
 

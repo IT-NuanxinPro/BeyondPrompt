@@ -1,4 +1,4 @@
-# 从第一条指令到可复查的交付
+# BeyondPrompt · 从第一条指令到可复查的交付
 
 [中文首页](../README.md) · [English](codex.en.md) · [安装需求助手](../INSTALL.md)
 

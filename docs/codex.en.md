@@ -1,4 +1,4 @@
-# From the first prompt to verified delivery
+# BeyondPrompt · From the first prompt to verified delivery
 
 [Home](../README.en.md) · [简体中文](codex.md) · [Install Spec Helper](../INSTALL.md)
 
