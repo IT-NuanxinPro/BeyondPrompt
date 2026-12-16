@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.spec-helper/
+.DS_Store
+.env
+.env.*
+dist/
+.venv/

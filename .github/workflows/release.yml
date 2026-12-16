@@ -1,0 +1,31 @@
+name: Publish tagged release
+on:
+  push:
+    tags: ["v*.*.*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate version and build
+        run: |
+          [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "$GITHUB_REF_NAME" = "v$(cat VERSION)"
+          test -s "release/$GITHUB_REF_NAME.md"
+          python tests/check.py
+          python tools/package.py
+          (cd dist && sha256sum -c SHA256SUMS)
+      - name: Publish once
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "dist/spec-helper-$GITHUB_REF_NAME.zip" dist/SHA256SUMS \
+            --verify-tag --repo "$GITHUB_REPOSITORY" --title "Codex Skills $GITHUB_REF_NAME · spec-helper" \
+            --notes-file "release/$GITHUB_REF_NAME.md"

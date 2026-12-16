@@ -1,2 +1,63 @@
-# codex-skills
-让 Codex 把口语需求变成可验证的交付。需求访谈、项目分析、任务拆解、变更追踪与实证验收。Bilingual Agent Skills for Codex, with guides for Claude Code, Gemini CLI and Copilot.
+# Codex Skills · 需求助手
+
+**简体中文** · [English](README.en.md)　｜　[安装与更新](INSTALL.md) · [Codex 实战](docs/codex.md) · [客户端图鉴](docs/clients.md) · [版本记录](CHANGELOG.md)
+
+把一句「帮我做个导出」变成可以检查的交付任务。**`spec-helper`** 会读项目、找出影响实现的歧义、拆任务，并把验收证据和变更原因留在项目里。下次打开同一个项目，能查到哪一步做过、哪一步还要重测。
+
+**v5.0.0**　·　1 个 Skill　·　2 个项目工具　·　Python 3.9+ 标准库　·　无需另配模型 API
+
+## 复制这段给 Codex
+
+在目标项目里打开允许访问 GitHub 的 Codex。复制下面整段，最后一句会检查是否安装成功。
+
+```text
+请从 https://github.com/IT-NuanxinPro/codex-skills 安装需求助手。
+读取 v5.0.0 的 INSTALL.md，先检查 skills/spec-helper 目录和脚本。
+只在当前项目的 .agents/skills/spec-helper 安装这一项，已存在就停下报告差异。
+检查 SKILL.md 和依赖文件，再确认 Codex 能否发现 spec-helper。不要改业务代码。
+```
+
+已安装过的用户可直接输入 `$spec-helper`。也可[下载版本包](https://github.com/IT-NuanxinPro/codex-skills/releases/latest)，按[离线安装说明](INSTALL.md)操作。分享仓库首页时，附一句「按 INSTALL.md 安装到当前项目」，避免只贴链接时被当作阅读请求。
+
+## 用一次真实变更理解它
+
+假设有 23 条筛选结果，每页 10 条。同事先说「导出当前页」，验收通过后又说「我其实想要全部」。此时旧测试只证明第 2 页能导出 10 条，不能证明 23 条都能取到。
+
+![需求修订后通过状态失效，关联任务变为待复查](docs/media/change-zh.svg)
+
+图中状态来自 [可运行示例](tools/demo.py)。克隆本仓库后运行 `python3 tools/demo.py`，查看修订记录、任务状态和验收表。它使用合成订单，在临时目录运行，不会连接业务数据库。
+
+## 第一天就能用的五句话
+
+| 你想做什么 | 发给 Codex |
+| --- | --- |
+| 想法模糊 | `$spec-helper 我想给订单页加导出，先采访我，一次只问一个问题。` |
+| 接手旧项目 | `$spec-helper 只读分析订单查询链路，指出入口、权限校验、分页和测试位置，给路径依据。` |
+| 准备开发 | `$spec-helper 把导出需求写成任务书，列验收和边界，先不改代码。` |
+| 实施交付 | `$spec-helper 按已确认范围直接做，覆盖跨页、空结果、权限和字段脱敏，给出实际文件核对结果。` |
+| 恢复和复查 | `$spec-helper 接上次项目，只验收。哪些要求改过，哪些证据过期了？` |
+
+**行为边界**　只有想法时默认先整理。明确要求实施才进入开发。只验收时不改代码和项目日志。选择模型、网络权限和可运行的工具由客户端控制。
+
+## 能力和文件
+
+| 能力 | 实际产物 |
+| --- | --- |
+| 反向采访、术语解释、方案评审 | [Skill 主流程](skills/spec-helper/SKILL.md)，把目标、假设、约束分开 |
+| 项目分析 | [只读扫描](skills/spec-helper/scripts/inspect_project.py) 找候选入口，再由模型读代码核对 |
+| 实施与验收 | [实证方法](skills/spec-helper/references/playbook.md)，记录实际结果、证据与未验证项 |
+| 跨会话续接 | [项目记录](skills/spec-helper/references/tracking.md)，按需生成需求、进度、验收、历史和复盘五部分 Markdown |
+
+记录默认位于目标项目的 `.spec-helper/*.jsonl`。恢复需要能访问原文件。建议将该目录加入目标项目的忽略规则，分享前检查是否含业务信息。工具只校验记录结构和状态，不鉴定证据真伪。
+
+## 不同模型怎么用
+
+[查看 Codex、Claude Code、Gemini CLI、GitHub Copilot 的界面和安装位置](docs/clients.md)。先选能访问项目的客户端，再选账户可用的模型。我们用同一个导出任务比较结果，避免凭模型名称猜效果。
+
+## 迭代与反馈
+
+下一步优先收集不同客户端的实际调用结果、扩展回归示例和英文报告支持。欢迎[提交复现步骤](https://github.com/IT-NuanxinPro/codex-skills/issues)，请移除密钥、客户数据和未公开代码。维护者见[发布流程](docs/releasing.md)。
+
+本项目由 IT-NuanxinPro 维护，与各客户端厂商无隶属关系。
+
+[MIT 许可证](LICENSE) · 外链图片和商标归各自权利人所有。

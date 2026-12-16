@@ -1,0 +1,6 @@
+interface:
+  display_name: 需求助手 5.0
+  short_description: 从口语需求到项目交付，分析架构、拆解任务、追踪变更并用实证验收
+  default_prompt: 用 $spec-helper 梳理我的需求，结合项目现状给出可执行的任务和验收标准。
+policy:
+  allow_implicit_invocation: true
